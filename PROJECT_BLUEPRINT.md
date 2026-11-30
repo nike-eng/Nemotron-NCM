@@ -1,0 +1,776 @@
+# TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-11-30 13:32:35 UTC | **Branch:** main (9684907)
+
+## 1. Interactive AST Dependency Graph
+
+```mermaid
+graph TD
+    batch_swarm --> auto_sync
+    batch_swarm --> cyberdeck_os
+    batch_swarm --> phase2_fusion
+    batch_swarm --> self_trainer
+    cyberdeck_ui --> ast_memory
+    cyberdeck_ui --> auto_sync
+    cyberdeck_ui --> phase2_fusion
+    cyberdeck_ui --> self_trainer
+    export_godot4_project --> auto_sync
+    export_godot4_project --> cloud_brain
+    export_godot4_project --> phase2_fusion
+    feedback_swarm --> ast_memory
+    feedback_swarm --> auto_sync
+    feedback_swarm --> phase2_fusion
+    feedback_swarm --> self_trainer
+    rage_4lang_architect --> ast_memory
+    rage_4lang_architect --> auto_sync
+    rage_4lang_architect --> phase2_fusion
+    rage_4lang_architect --> self_trainer
+    run_14b_architect --> ast_memory
+    run_14b_architect --> auto_sync
+    run_14b_architect --> phase2_fusion
+    run_14b_architect --> self_trainer
+    run_32b_upgrade --> ast_memory
+    run_32b_upgrade --> auto_sync
+    run_32b_upgrade --> phase2_fusion
+    run_32b_upgrade --> self_trainer
+    run_32b_upgrade --> tiered_brain
+    self_trainer --> ast_memory
+    self_trainer --> phase2_fusion
+    smart_router --> cloud_brain
+    titan_rage_studio --> phase2_fusion
+    upgrade_titan_rage_studio --> auto_sync
+```
+
+## 2. Live Repository Telemetry
+- **Working Dir:** /kaggle/working/AI_Cyberdeck | **HF Cache:** /tmp/hf_cache
+- **Tracked Files:** 96 (.py: 22, .rs: 20, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .json: 4, .md: 2, .cpp: 2, .lua: 2, .gd: 2, .yml: 1, none: 1, .pem: 1, .jsonl: 1, .db: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 3,411 (50793.4 KB)
+
+## 3. LoRA Adapter & Verified Dataset Status
+- **LoRA Adapter:** `titan_engine_lora/` | Base: `Qwen/Qwen2.5-Coder-7B-Instruct` | r=16, alpha=32
+- **Verified Dataset:** `cyberdeck_verified_dataset.jsonl` (**16** verified builds, 40.9 KB)
+
+## 4. Complete File Tree
+├── **.github/**
+│   └── **workflows/**
+│       └── `steam_release.yml` (1.0 KB)
+├── **.gradio/**
+│   └── `certificate.pem` (1.9 KB)
+├── **CyberArenaEngine/**
+│   ├── **shaders/**
+│   │   └── `main.wgsl` (0.3 KB)
+│   ├── **src/**
+│   │   ├── `arena_map.rs` (0.2 KB)
+│   │   └── `main.rs` (1.2 KB)
+│   ├── `Cargo.lock` (0.2 KB)
+│   ├── `Cargo.toml` (0.1 KB)
+│   └── `steam_build.vdf` (0.1 KB)
+├── **Titan14BPhysicsCore/**
+│   ├── **src/**
+│   │   ├── `arena_map.rs` (0.3 KB)
+│   │   └── `main.rs` (2.0 KB)
+│   ├── `Cargo.lock` (0.2 KB)
+│   └── `Cargo.toml` (0.1 KB)
+├── **Titan32BPhysicsCore/**
+│   ├── **src/**
+│   │   ├── `arena_map.rs` (0.3 KB)
+│   │   └── `main.rs` (3.9 KB)
+│   ├── `Cargo.lock` (0.2 KB)
+│   └── `Cargo.toml` (0.1 KB)
+├── **titan_engine_lora/**
+│   ├── `adapter_config.json` (1.1 KB)
+│   ├── `adapter_model.safetensors` (39453.3 KB)
+│   ├── `chat_template.jinja` (2.4 KB)
+│   ├── `README.md` (5.1 KB)
+│   ├── `tokenizer.json` (11154.5 KB)
+│   └── `tokenizer_config.json` (0.7 KB)
+├── **TitanBidirectionalArena/**
+│   ├── **src/**
+│   │   ├── `arena_map.rs` (0.3 KB)
+│   │   └── `main.rs` (1.7 KB)
+│   ├── `Cargo.lock` (0.2 KB)
+│   └── `Cargo.toml` (0.1 KB)
+├── **TitanCombatCore/**
+│   ├── **shaders/**
+│   │   └── `main.wgsl` (0.3 KB)
+│   ├── **src/**
+│   │   ├── `arena_map.rs` (0.2 KB)
+│   │   └── `main.rs` (1.8 KB)
+│   ├── `Cargo.lock` (0.2 KB)
+│   ├── `Cargo.toml` (0.1 KB)
+│   └── `steam_build.vdf` (0.1 KB)
+├── **TitanEnemyAI/**
+│   ├── **shaders/**
+│   │   └── `main.wgsl` (0.3 KB)
+│   ├── **src/**
+│   │   ├── `arena_map.rs` (0.2 KB)
+│   │   └── `main.rs` (2.0 KB)
+│   ├── `Cargo.lock` (0.2 KB)
+│   ├── `Cargo.toml` (0.1 KB)
+│   └── `steam_build.vdf` (0.1 KB)
+├── **TitanGrapplePhysics/**
+│   ├── **shaders/**
+│   │   └── `main.wgsl` (0.3 KB)
+│   ├── **src/**
+│   │   ├── `arena_map.rs` (0.2 KB)
+│   │   └── `main.rs` (2.1 KB)
+│   ├── `Cargo.lock` (0.2 KB)
+│   ├── `Cargo.toml` (0.1 KB)
+│   └── `steam_build.vdf` (0.1 KB)
+├── **TitanLootEconomy/**
+│   ├── **shaders/**
+│   │   └── `main.wgsl` (0.3 KB)
+│   ├── **src/**
+│   │   ├── `arena_map.rs` (0.2 KB)
+│   │   └── `main.rs` (1.0 KB)
+│   ├── `Cargo.lock` (0.2 KB)
+│   ├── `Cargo.toml` (0.1 KB)
+│   └── `steam_build.vdf` (0.1 KB)
+├── **TitanMultiplayerSync/**
+│   ├── **shaders/**
+│   │   └── `main.wgsl` (0.3 KB)
+│   ├── **src/**
+│   │   ├── `arena_map.rs` (0.2 KB)
+│   │   └── `main.rs` (1.6 KB)
+│   ├── `Cargo.lock` (0.2 KB)
+│   ├── `Cargo.toml` (0.1 KB)
+│   └── `steam_build.vdf` (0.1 KB)
+├── **TitanRAGE_Engine/**
+│   ├── **animations/**
+│   │   └── `tactical_sprint.anim.json` (4.4 KB)
+│   ├── **physics/**
+│   │   ├── `active_ragdoll.cpp` (1.9 KB)
+│   │   └── `motion_matching.cpp` (2.1 KB)
+│   ├── **scripts/**
+│   │   ├── `crowd_traffic.lua` (0.6 KB)
+│   │   └── `mission_director.lua` (3.5 KB)
+│   ├── **shaders/**
+│   │   ├── `rage_atmosphere.wgsl` (0.8 KB)
+│   │   └── `volumetric_pbr.wgsl` (1.5 KB)
+│   ├── **src/**
+│   │   ├── `arena_map.rs` (0.5 KB)
+│   │   └── `main.rs` (0.9 KB)
+│   ├── `Cargo.lock` (0.2 KB)
+│   └── `Cargo.toml` (0.1 KB)
+├── **TitanRAGE_Godot4/**
+│   └── **scripts/**
+│       ├── `heli_ai.gd` (0.8 KB)
+│       └── `player.gd` (2.2 KB)
+├── `.gitignore` (0.0 KB)
+├── `ast_memory.py` (2.0 KB)
+├── `auto_sync.py` (3.7 KB)
+├── `batch_swarm.py` (2.1 KB)
+├── `blueprint_scribe.py` (8.3 KB)
+├── `cloud_brain.py` (3.6 KB)
+├── `cyberdeck_os.py` (7.8 KB)
+├── `cyberdeck_ui.py` (4.6 KB)
+├── `cyberdeck_verified_dataset.jsonl` (40.9 KB)
+├── `export_godot4_project.py` (5.2 KB)
+├── `feedback_swarm.py` (4.2 KB)
+├── `ncm_coprocessor.py` (0.8 KB)
+├── `phase2_fusion.py` (2.6 KB)
+├── `PROJECT_BLUEPRINT.md` (32.2 KB)
+├── `rage_4lang_architect.py` (6.4 KB)
+├── `run_14b_architect.py` (3.2 KB)
+├── `run_32b_upgrade.py` (2.6 KB)
+├── `self_trainer.py` (1.9 KB)
+├── `SESSION_STATE.md` (0.3 KB)
+├── `smart_router.py` (2.8 KB)
+├── `state.db` (1.9 KB)
+├── `tiered_brain.py` (3.0 KB)
+├── `titan_rage_studio.py` (7.1 KB)
+├── `train_lora.py` (2.3 KB)
+├── `upgrade_pipeline_v2.py` (4.4 KB)
+├── `upgrade_titan_rage_studio.py` (6.0 KB)
+└── `upgrade_v1_1.py` (1.6 KB)
+
+## 5. Recent Git Commits
+- 9684907 (2026-11-30) — Fix indexing in API response handling
+- c65761f (2026-11-30) — Implement TitanSmartRouter for code generation
+- b8edc20 (2026-11-30) — Enhance API call logic with secret management
+- 5bb9427 (2026-11-28) — Implement write_session_state function
+- b18e7c4 (2026-11-23) — Nightly Save: Cloud Brain + Godot 4 Exporter
+
+## 6. Exhaustive Module & Symbol-Level Inventory
+
+### `.github/workflows/steam_release.yml`
+- **Binary/Large Asset:** 989 bytes | **SHA-256:** 0e64e8195e63
+
+### `.gitignore`
+- **Binary/Large Asset:** 36 bytes | **SHA-256:** 24039a4b0473
+
+### `.gradio/certificate.pem`
+- **Binary/Large Asset:** 1,939 bytes | **SHA-256:** 22b557a27055
+
+### `ast_memory.py`
+- **Size:** 2,063 bytes | **Lines:** 51 | **SHA-256:** c6a437c1ca2b
+- **Imports:** os, tree_sitter, tree_sitter_rust
+- **Constants:** RUST_LANG
+- **Class `ASTCodebaseGraph`**: ['Phase 3 Upgrade: Parses multi-file engine codebases into an Abstract Syntax Tree (AST)', 'symbol index so Cyberdeck sub-agents see exact structs, functions, and constants.']
+  - `def __init__(self, project_root)`
+  - `def _extract_rust_symbols(self, filepath) -> list[str]`
+  - `def build_context_map(self) -> str`
+
+### `auto_sync.py`
+- **Size:** 3,838 bytes | **Lines:** 80 | **SHA-256:** 15a430ca6a63
+- **Imports:** datetime, json, os, shutil, subprocess
+- **Constants:** DRIVE_DIR, STAGE_DIR
+- **Function `def _run(cmd, cwd, check)`**
+- **Function `def setup_auto_git(github_user, repo_name, github_token, email)`**
+- **Function `def write_session_state(work_dir, blox_repo, ncm_repo)`**
+- **Function `def sync_now(commit_msg)`**
+
+### `batch_swarm.py`
+- **Size:** 2,153 bytes | **Lines:** 43 | **SHA-256:** 38c6320c0ce5
+- **Imports:** auto_sync, cyberdeck_os, os, phase2_fusion, self_trainer
+- **Constants:** MISSIONS
+- **Function `def run_batch_factory()`**
+
+### `blueprint_scribe.py`
+- **Size:** 8,506 bytes | **Lines:** 159 | **SHA-256:** 44048a72f4e1
+- **Imports:** ast, datetime, hashlib, json, pathlib, re, subprocess
+- **Constants:** ROOT_DIR, OUTPUT_FILE, IGNORE_DIRS, BT, NL
+- **Function `def _run_git(args)`**
+- **Function `def _sha256(path)`**
+- **Function `def _py_symbols(source)`**
+- **Function `def _polyglot_symbols(source, ext)`**
+- **Function `def _dir_tree(base, prefix)`**
+- **Function `def _lora_and_ds()`**
+- **Function `def generate_project_blueprint()`**
+
+### `cloud_brain.py`
+- **Size:** 3,637 bytes | **Lines:** 92 | **SHA-256:** 6e816c70ac4a
+- **Imports:** kaggle_secrets, os, requests
+- **Function `def _get_secret(name) -> str`**
+- **Function `def _clean_code(msg) -> str`**
+- **Function `def ask_free_cloud_coder(system_prompt, user_prompt, model) -> str`**
+
+### `CyberArenaEngine/Cargo.lock`
+- **Binary/Large Asset:** 160 bytes | **SHA-256:** d71a8f534f48
+
+### `CyberArenaEngine/Cargo.toml`
+- **Size:** 87 bytes | **Lines:** 6 | **SHA-256:** 5c2723e5ef20
+
+### `CyberArenaEngine/shaders/main.wgsl`
+- **Size:** 318 bytes | **Lines:** 8 | **SHA-256:** d188a85911db
+- **Symbols & Entrypoints:**
+  - `struct Camera { view_proj: mat4x4<f32> };`
+  - `@vertex fn vs_main(@location(0) pos: vec3<f32>) -> @builtin(position) vec4<f32> {`
+  - `@fragment fn fs_main() -> @location(0) vec4<f32> {`
+
+### `CyberArenaEngine/src/arena_map.rs`
+- **Size:** 238 bytes | **Lines:** 4 | **SHA-256:** c773ac11a271
+- **Symbols & Entrypoints:**
+  - `pub const ARENA_SPAWNS: [(usize, usize); 3] = [(0, 0), (1, 7), (2, 3)];`
+  - `pub const ARENA_OBJECTIVES: [(usize, usize); 3] = [(0, 2), (1, 8), (2, 4)];`
+  - `pub const COVER_PILLAR_COUNT: usize = 6;`
+
+### `CyberArenaEngine/src/main.rs`
+- **Size:** 1,217 bytes | **Lines:** 57 | **SHA-256:** d3120492e7da
+- **Symbols & Entrypoints:**
+  - `const ARENA_SPAWNS: [(usize, usize); 10] = [`
+  - `const PHYSICS_DT: f32 = 1.0 / 60.0;`
+  - `struct Entity {`
+  - `struct World {`
+  - `impl World {`
+  - `fn new() -> Self {`
+  - `fn spawn_entities(&mut self) {`
+  - `fn update_physics(&mut self) {`
+  - `fn log_achievement(achievement_name: &str) {`
+  - `fn main() {`
+
+### `CyberArenaEngine/steam_build.vdf`
+- **Binary/Large Asset:** 136 bytes | **SHA-256:** eb015d2ce528
+
+### `cyberdeck_os.py`
+- **Size:** 8,005 bytes | **Lines:** 158 | **SHA-256:** 0ce07c933483
+- **Imports:** dataclasses, gc, os, rich.console, rich.panel, rich.syntax, rich.table, subprocess, tempfile, time, torch, transformers, typing
+- **Constants:** CARTRIDGES
+- **Class `EngineCartridge`**
+- **Class `CyberdeckOS`**
+  - `def __init__(self, cartridge_key, model_id)`
+  - `def swap_cartridge(self, cartridge_key)`
+  - `def boot_hud(self, project_name)`
+  - `def _run_llm(self, role, prompt, max_tokens) -> str`
+  - `def build_titan_steam_game(self, project_name, mission)`
+
+### `cyberdeck_ui.py`
+- **Size:** 4,707 bytes | **Lines:** 95 | **SHA-256:** 7919cd33d7e6
+- **Imports:** ast_memory, auto_sync, gradio, os, phase2_fusion, self_trainer
+- **Function `def preview_ncm_and_ast(seed_idx)`**
+- **Function `def run_cyberdeck_mission(project_name, cartridge, mission_brief, seed_idx, auto_github)`**
+
+### `cyberdeck_verified_dataset.jsonl`
+- **Size:** 41,928 bytes | **Lines:** 16 | **SHA-256:** 3bcf73e23dc9
+
+### `export_godot4_project.py`
+- **Size:** 5,296 bytes | **Lines:** 107 | **SHA-256:** c32f8576644e
+- **Imports:** auto_sync, cloud_brain, kaggle_secrets, os, phase2_fusion, subprocess, sys, zipfile
+- **Constants:** PROJ
+
+### `feedback_swarm.py`
+- **Size:** 4,263 bytes | **Lines:** 79 | **SHA-256:** d6dcf693a8e9
+- **Imports:** ast_memory, auto_sync, os, phase2_fusion, self_trainer, subprocess
+- **Class `BidirectionalDualHemisphere`**: ['True Dual-Hemisphere Swarm:', '- Right Hemisphere (NCM): Solves global spatial constraints & arena topology.', '- Left Hemisphere (Autoregressive 14B/7B + LoRA): Writes sequential Rust logic & unit tests.', '- Bidirectional Feedback: Compiler/test failures route spatial bottlenecks back to NCM', '  to re-solve new seeds, while syntax/logic errors route to the Autoregressive Coder.']
+  - `def __init__(self, deck)`
+  - `def execute_with_feedback(self, project_name, mission, min_spawns, max_rounds)`
+
+### `ncm_coprocessor.py`
+- **Size:** 867 bytes | **Lines:** 21 | **SHA-256:** 4472aa02a2ba
+- **Imports:** os, pickle, time
+- **Class `NCMCoprocessor`**: ['Parallel Spatial & Constraint Coprocessor powered by Stanford Next-Concept Modeling (NCM).', 'Generates verified spatial grids and cross-file interface locks in parallel.']
+  - `def __init__(self, checkpoint_pkl)`
+  - `def generate_spatial_grid(self, seed_idx) -> str`
+
+### `phase2_fusion.py`
+- **Size:** 2,707 bytes | **Lines:** 60 | **SHA-256:** c8fc43de5b5e
+- **Imports:** os, pickle, random
+- **Class `LiveNCMCoprocessor`**: ['Phase 2 Upgrade: Generates full 9x9 constraint-verified spatial grids', '(9 spawn points, 9 objectives, and balanced cover pillars) for the Cyberdeck.']
+  - `def __init__(self, checkpoint_pkl)`
+  - `def generate_spatial_grid(self, seed_idx) -> str`
+  - `def generate_arena_blueprint(self, seed_idx) -> dict`
+
+### `rage_4lang_architect.py`
+- **Size:** 6,582 bytes | **Lines:** 115 | **SHA-256:** 2db13c277e7b
+- **Imports:** ast_memory, auto_sync, os, phase2_fusion, self_trainer, subprocess, torch
+- **Function `def ask_polyglot(deck, lang, role, prompt, max_tokens) -> str`**
+- **Function `def build_rage_class_engine(deck, project_name)`**
+
+### `run_14b_architect.py`
+- **Size:** 3,240 bytes | **Lines:** 61 | **SHA-256:** 10d0b12681a9
+- **Imports:** ast_memory, auto_sync, os, phase2_fusion, self_trainer, shutil, subprocess, torch, transformers
+- **Constants:** MODEL_ID, RULES
+- **Function `def run_14b_build(project_name, mission)`**
+
+### `run_32b_upgrade.py`
+- **Size:** 2,684 bytes | **Lines:** 57 | **SHA-256:** 68ea1fd4490b
+- **Imports:** ast_memory, auto_sync, os, phase2_fusion, self_trainer, subprocess, tiered_brain
+- **Constants:** RULES
+- **Function `def build_with_32b_brain(project_name, mission)`**
+
+### `self_trainer.py`
+- **Size:** 1,932 bytes | **Lines:** 45 | **SHA-256:** 76df7919c950
+- **Imports:** ast_memory, json, os, phase2_fusion
+- **Constants:** DATASET_PATH
+- **Function `def log_verified_build(mission, verified_code, project_root)`**
+- **Function `def seed_from_current_engine()`**
+
+### `SESSION_STATE.md`
+- **Size:** 346 bytes | **Lines:** 6 | **SHA-256:** 0bd32271ba72
+
+### `smart_router.py`
+- **Size:** 2,830 bytes | **Lines:** 81 | **SHA-256:** a1b35555fb48
+- **Imports:** cloud_brain, contextlib, torch
+- **Class `TitanSmartRouter`**
+  - `def __init__(self, deck, local_char_limit)`
+  - `def _ensure_local_deck(self)`
+  - `def _generate_local(self, system_prompt, user_prompt, language, max_new_tokens) -> str`
+  - `def generate(self, system_prompt, user_prompt, language, is_multi_file, is_compiler_fix, force_local, force_cloud) -> str`
+
+### `state.db`
+- **Binary/Large Asset:** 1,970 bytes | **SHA-256:** 5e2a81026c1f
+
+### `tiered_brain.py`
+- **Size:** 3,063 bytes | **Lines:** 70 | **SHA-256:** f2a5e88504e5
+- **Imports:** gc, os, peft, rich.console, shutil, torch, transformers
+- **Class `TieredCyberdeckBrain`**
+  - `def __init__(self, initial_tier)`
+  - `def _clear_vram_and_disk_cache(self)`
+  - `def load_tier(self, tier)`
+  - `def generate(self, role, system_rules, prompt, tier, max_tokens) -> str`
+
+### `Titan14BPhysicsCore/Cargo.lock`
+- **Binary/Large Asset:** 163 bytes | **SHA-256:** 67c1a703f405
+
+### `Titan14BPhysicsCore/Cargo.toml`
+- **Size:** 90 bytes | **Lines:** 6 | **SHA-256:** db5c438c95f3
+
+### `Titan14BPhysicsCore/src/arena_map.rs`
+- **Size:** 302 bytes | **Lines:** 4 | **SHA-256:** 36cb49721516
+- **Symbols & Entrypoints:**
+  - `pub const ARENA_SPAWNS: [(usize, usize); 9] = [(0, 2), (1, 8), (2, 5), (3, 1), (4, 7), (5, 4), (6, 0), (7, 6),`
+  - `pub const ARENA_OBJECTIVES: [(usize, usize); 9] = [(0, 3), (1, 0), (2, 6), (3, 2), (4, 8), (5, 5), (6, 1), (7,`
+  - `pub const COVER_PILLAR_COUNT: usize = 18;`
+
+### `Titan14BPhysicsCore/src/main.rs`
+- **Size:** 2,042 bytes | **Lines:** 88 | **SHA-256:** 19a6ff658dcd
+- **Symbols & Entrypoints:**
+  - `fn compute_state_hash(s: &[u8]) -> String {`
+  - `struct Sphere {`
+  - `struct Pillar {`
+  - `fn sphere_pillar_collision(sphere: &Sphere, pillar: &Pillar) -> bool {`
+  - `fn rollback_state_hash(state: &[u8]) -> String {`
+  - `fn test_sphere_pillar_collision() {`
+  - `fn test_rollback_state_hash() {`
+  - `fn main() {`
+
+### `Titan32BPhysicsCore/Cargo.lock`
+- **Binary/Large Asset:** 163 bytes | **SHA-256:** 7edf335ccfe4
+
+### `Titan32BPhysicsCore/Cargo.toml`
+- **Size:** 90 bytes | **Lines:** 6 | **SHA-256:** df138956b3ce
+
+### `Titan32BPhysicsCore/src/arena_map.rs`
+- **Size:** 302 bytes | **Lines:** 4 | **SHA-256:** 36cb49721516
+- **Symbols & Entrypoints:**
+  - `pub const ARENA_SPAWNS: [(usize, usize); 9] = [(0, 2), (1, 8), (2, 5), (3, 1), (4, 7), (5, 4), (6, 0), (7, 6),`
+  - `pub const ARENA_OBJECTIVES: [(usize, usize); 9] = [(0, 3), (1, 0), (2, 6), (3, 2), (4, 8), (5, 5), (6, 1), (7,`
+  - `pub const COVER_PILLAR_COUNT: usize = 18;`
+
+### `Titan32BPhysicsCore/src/main.rs`
+- **Size:** 3,987 bytes | **Lines:** 133 | **SHA-256:** 13184ee517ef
+- **Symbols & Entrypoints:**
+  - `struct Sphere {`
+  - `struct Pillar {`
+  - `fn swept_sphere_vs_pillar_collision(sphere: &Sphere, pillar: &Pillar, move_vector: (f32, f32, f32)) -> bool {`
+  - `fn rollback_state_hash(state: &[(f32, f32, f32)]) -> u64 {`
+  - `fn test_swept_sphere_vs_pillar_collision() {`
+  - `fn test_rollback_state_hash() {`
+  - `fn test_steam_achievement_unlock() {`
+  - `fn main() {`
+  - `fn test_collision_detection() {`
+
+### `titan_engine_lora/adapter_config.json`
+- **Size:** 1,137 bytes | **Lines:** 48 | **SHA-256:** 4c3d236de8c7
+
+### `titan_engine_lora/adapter_model.safetensors`
+- **Binary/Large Asset:** 40,400,200 bytes | **SHA-256:** b1c42a8bd6c6
+
+### `titan_engine_lora/chat_template.jinja`
+- **Binary/Large Asset:** 2,507 bytes | **SHA-256:** cd8e9439f057
+
+### `titan_engine_lora/README.md`
+- **Size:** 5,214 bytes | **Lines:** 207 | **SHA-256:** 0075cf5923ce
+
+### `titan_engine_lora/tokenizer.json`
+- **Binary/Large Asset:** 11,422,167 bytes | **SHA-256:** 027dcdea4e5c
+
+### `titan_engine_lora/tokenizer_config.json`
+- **Size:** 690 bytes | **Lines:** 30 | **SHA-256:** 8e1b3846f3c2
+
+### `titan_rage_studio.py`
+- **Size:** 7,261 bytes | **Lines:** 144 | **SHA-256:** c66317161ba0
+- **Imports:** gradio, json, math, os, phase2_fusion, plotly.graph_objects, urllib.request
+- **Constants:** BASE_DIR
+- **Function `def ask_frontier_coder(layer, prompt) -> str`**
+- **Function `def render_3d_viewport(seed, anim_name, sun, rain, px, pz, frame_idx)`**
+- **Function `def bake_anim(name, spd, lift, seed, sun, rain, px, pz, frame_idx)`**
+
+### `TitanBidirectionalArena/Cargo.lock`
+- **Binary/Large Asset:** 167 bytes | **SHA-256:** 3a88fbffc287
+
+### `TitanBidirectionalArena/Cargo.toml`
+- **Size:** 94 bytes | **Lines:** 6 | **SHA-256:** 8b647537a3ad
+
+### `TitanBidirectionalArena/src/arena_map.rs`
+- **Size:** 310 bytes | **Lines:** 4 | **SHA-256:** ed29b1f2515d
+- **Symbols & Entrypoints:**
+  - `pub const ARENA_SPAWNS: [(usize, usize); 9] = [(0, 4), (1, 1), (2, 7), (3, 3), (4, 0), (5, 6), (6, 2), (7, 8),`
+  - `pub const ARENA_OBJECTIVES: [(usize, usize); 9] = [(0, 8), (1, 5), (2, 2), (3, 7), (4, 4), (5, 1), (6, 6), (7,`
+  - `pub const COVER_PILLAR_COUNT: usize = 18;`
+
+### `TitanBidirectionalArena/src/main.rs`
+- **Size:** 1,700 bytes | **Lines:** 59 | **SHA-256:** f284b025c50b
+- **Symbols & Entrypoints:**
+  - `pub const ARENA_SPAWNS: [(usize, usize); 9] = [(0, 4), (1, 1), (2, 7), (3, 3), (4, 0), (5, 6), (6, 2), (7, 8),`
+  - `pub const ARENA_OBJECTIVES: [(usize, usize); 9] = [(0, 8), (1, 5), (2, 2), (3, 7), (4, 4), (5, 1), (6, 6), (7,`
+  - `pub const COVER_PILLAR_COUNT: usize = 18;`
+  - `struct Player {`
+  - `fn update_physics(players: &mut [Player]) {`
+  - `fn main() {`
+  - `fn test_arena_spawns_length() {`
+  - `fn test_physics_tick() {`
+
+### `TitanCombatCore/Cargo.lock`
+- **Binary/Large Asset:** 159 bytes | **SHA-256:** c24bf3286afa
+
+### `TitanCombatCore/Cargo.toml`
+- **Size:** 86 bytes | **Lines:** 6 | **SHA-256:** 99aca261d51d
+
+### `TitanCombatCore/shaders/main.wgsl`
+- **Size:** 318 bytes | **Lines:** 8 | **SHA-256:** d188a85911db
+- **Symbols & Entrypoints:**
+  - `struct Camera { view_proj: mat4x4<f32> };`
+  - `@vertex fn vs_main(@location(0) pos: vec3<f32>) -> @builtin(position) vec4<f32> {`
+  - `@fragment fn fs_main() -> @location(0) vec4<f32> {`
+
+### `TitanCombatCore/src/arena_map.rs`
+- **Size:** 238 bytes | **Lines:** 4 | **SHA-256:** c773ac11a271
+- **Symbols & Entrypoints:**
+  - `pub const ARENA_SPAWNS: [(usize, usize); 3] = [(0, 0), (1, 7), (2, 3)];`
+  - `pub const ARENA_OBJECTIVES: [(usize, usize); 3] = [(0, 2), (1, 8), (2, 4)];`
+  - `pub const COVER_PILLAR_COUNT: usize = 6;`
+
+### `TitanCombatCore/src/main.rs`
+- **Size:** 1,894 bytes | **Lines:** 71 | **SHA-256:** cfaf381c8f08
+- **Symbols & Entrypoints:**
+  - `struct Projectile {`
+  - `struct Entity {`
+  - `struct World {`
+  - `impl World {`
+  - `fn new() -> Self {`
+  - `fn update(&mut self) {`
+  - `fn check_collision(&self, position: (usize, usize)) -> bool {`
+  - `fn spawn_projectile(&mut self, position: (usize, usize), velocity: (isize, isize)) {`
+  - `fn main() {`
+
+### `TitanCombatCore/steam_build.vdf`
+- **Binary/Large Asset:** 135 bytes | **SHA-256:** 6addbacc392a
+
+### `TitanEnemyAI/Cargo.lock`
+- **Binary/Large Asset:** 156 bytes | **SHA-256:** aefe1ce4b7fa
+
+### `TitanEnemyAI/Cargo.toml`
+- **Size:** 83 bytes | **Lines:** 6 | **SHA-256:** 98f6a2329dc2
+
+### `TitanEnemyAI/shaders/main.wgsl`
+- **Size:** 318 bytes | **Lines:** 8 | **SHA-256:** d188a85911db
+- **Symbols & Entrypoints:**
+  - `struct Camera { view_proj: mat4x4<f32> };`
+  - `@vertex fn vs_main(@location(0) pos: vec3<f32>) -> @builtin(position) vec4<f32> {`
+  - `@fragment fn fs_main() -> @location(0) vec4<f32> {`
+
+### `TitanEnemyAI/src/arena_map.rs`
+- **Size:** 238 bytes | **Lines:** 4 | **SHA-256:** c773ac11a271
+- **Symbols & Entrypoints:**
+  - `pub const ARENA_SPAWNS: [(usize, usize); 3] = [(0, 0), (1, 7), (2, 3)];`
+  - `pub const ARENA_OBJECTIVES: [(usize, usize); 3] = [(0, 2), (1, 8), (2, 4)];`
+  - `pub const COVER_PILLAR_COUNT: usize = 6;`
+
+### `TitanEnemyAI/src/main.rs`
+- **Size:** 2,015 bytes | **Lines:** 88 | **SHA-256:** 58bbc97a4829
+- **Symbols & Entrypoints:**
+  - `struct Position {`
+  - `struct Velocity {`
+  - `struct State {`
+  - `struct Enemy {`
+  - `impl Enemy {`
+  - `fn new(position: Position) -> Self {`
+  - `fn update(&mut self) {`
+  - `fn patrol(&mut self) {`
+  - `fn seek_cover(&mut self) {`
+  - `fn move_enemy(&mut self) {`
+  - `fn log_achievement(achievement_name: &str) {`
+  - `fn main() {`
+
+### `TitanEnemyAI/steam_build.vdf`
+- **Binary/Large Asset:** 132 bytes | **SHA-256:** 6feb2f201808
+
+### `TitanGrapplePhysics/Cargo.lock`
+- **Binary/Large Asset:** 163 bytes | **SHA-256:** 1182bdf4501b
+
+### `TitanGrapplePhysics/Cargo.toml`
+- **Size:** 90 bytes | **Lines:** 6 | **SHA-256:** bcb9bb1cf2fd
+
+### `TitanGrapplePhysics/shaders/main.wgsl`
+- **Size:** 318 bytes | **Lines:** 8 | **SHA-256:** d188a85911db
+- **Symbols & Entrypoints:**
+  - `struct Camera { view_proj: mat4x4<f32> };`
+  - `@vertex fn vs_main(@location(0) pos: vec3<f32>) -> @builtin(position) vec4<f32> {`
+  - `@fragment fn fs_main() -> @location(0) vec4<f32> {`
+
+### `TitanGrapplePhysics/src/arena_map.rs`
+- **Size:** 238 bytes | **Lines:** 4 | **SHA-256:** c773ac11a271
+- **Symbols & Entrypoints:**
+  - `pub const ARENA_SPAWNS: [(usize, usize); 3] = [(0, 0), (1, 7), (2, 3)];`
+  - `pub const ARENA_OBJECTIVES: [(usize, usize); 3] = [(0, 2), (1, 8), (2, 4)];`
+  - `pub const COVER_PILLAR_COUNT: usize = 6;`
+
+### `TitanGrapplePhysics/src/main.rs`
+- **Size:** 2,157 bytes | **Lines:** 90 | **SHA-256:** 1cb9b6dbf20b
+- **Symbols & Entrypoints:**
+  - `const GRAVITY: f32 = -9.81;`
+  - `const JUMP_STRENGTH: f32 = 10.0;`
+  - `const COYOTE_TIME: f32 = 0.1;`
+  - `const DASH_COOLDOWN: f32 = 1.0;`
+  - `const GRAPPLE_SPEED: f32 = 20.0;`
+  - `struct Player {`
+  - `impl Player {`
+  - `fn new() -> Self {`
+  - `fn update(&mut self, dt: f32) {`
+  - `fn jump(&mut self) {`
+  - `fn dash(&mut self, direction: (f32, f32)) {`
+  - `fn main() {`
+
+### `TitanGrapplePhysics/steam_build.vdf`
+- **Binary/Large Asset:** 139 bytes | **SHA-256:** 5cf03a164a6c
+
+### `TitanLootEconomy/Cargo.lock`
+- **Binary/Large Asset:** 160 bytes | **SHA-256:** d83cfa555855
+
+### `TitanLootEconomy/Cargo.toml`
+- **Size:** 87 bytes | **Lines:** 6 | **SHA-256:** 6ec6897ed095
+
+### `TitanLootEconomy/shaders/main.wgsl`
+- **Size:** 318 bytes | **Lines:** 8 | **SHA-256:** d188a85911db
+- **Symbols & Entrypoints:**
+  - `struct Camera { view_proj: mat4x4<f32> };`
+  - `@vertex fn vs_main(@location(0) pos: vec3<f32>) -> @builtin(position) vec4<f32> {`
+  - `@fragment fn fs_main() -> @location(0) vec4<f32> {`
+
+### `TitanLootEconomy/src/arena_map.rs`
+- **Size:** 238 bytes | **Lines:** 4 | **SHA-256:** c773ac11a271
+- **Symbols & Entrypoints:**
+  - `pub const ARENA_SPAWNS: [(usize, usize); 3] = [(0, 0), (1, 7), (2, 3)];`
+  - `pub const ARENA_OBJECTIVES: [(usize, usize); 3] = [(0, 2), (1, 8), (2, 4)];`
+  - `pub const COVER_PILLAR_COUNT: usize = 6;`
+
+### `TitanLootEconomy/src/main.rs`
+- **Size:** 993 bytes | **Lines:** 43 | **SHA-256:** d010b26c7375
+- **Symbols & Entrypoints:**
+  - `struct Inventory {`
+  - `impl Inventory {`
+  - `fn new() -> Self {`
+  - `fn drop_resource(&mut self, amount: u32) {`
+  - `fn upgrade_weapon(&mut self, weapon_name: &str) {`
+  - `fn main() {`
+
+### `TitanLootEconomy/steam_build.vdf`
+- **Binary/Large Asset:** 136 bytes | **SHA-256:** 6a3f1f192bbc
+
+### `TitanMultiplayerSync/Cargo.lock`
+- **Binary/Large Asset:** 164 bytes | **SHA-256:** 1365983ff858
+
+### `TitanMultiplayerSync/Cargo.toml`
+- **Size:** 91 bytes | **Lines:** 6 | **SHA-256:** 832a05283cfb
+
+### `TitanMultiplayerSync/shaders/main.wgsl`
+- **Size:** 318 bytes | **Lines:** 8 | **SHA-256:** d188a85911db
+- **Symbols & Entrypoints:**
+  - `struct Camera { view_proj: mat4x4<f32> };`
+  - `@vertex fn vs_main(@location(0) pos: vec3<f32>) -> @builtin(position) vec4<f32> {`
+  - `@fragment fn fs_main() -> @location(0) vec4<f32> {`
+
+### `TitanMultiplayerSync/src/arena_map.rs`
+- **Size:** 238 bytes | **Lines:** 4 | **SHA-256:** c773ac11a271
+- **Symbols & Entrypoints:**
+  - `pub const ARENA_SPAWNS: [(usize, usize); 3] = [(0, 0), (1, 7), (2, 3)];`
+  - `pub const ARENA_OBJECTIVES: [(usize, usize); 3] = [(0, 2), (1, 8), (2, 4)];`
+  - `pub const COVER_PILLAR_COUNT: usize = 6;`
+
+### `TitanMultiplayerSync/src/main.rs`
+- **Size:** 1,606 bytes | **Lines:** 65 | **SHA-256:** f87b02574998
+- **Symbols & Entrypoints:**
+  - `const MAX_SNAPSHOTS: usize = 10;`
+  - `const PLAYERS: usize = 4;`
+  - `struct Player {`
+  - `struct Snapshot {`
+  - `struct Game {`
+  - `impl Game {`
+  - `fn new() -> Self {`
+  - `fn take_snapshot(&mut self) {`
+  - `fn rollback(&mut self, steps: usize) {`
+  - `fn main() {`
+
+### `TitanMultiplayerSync/steam_build.vdf`
+- **Binary/Large Asset:** 140 bytes | **SHA-256:** e9f64b93a6a4
+
+### `TitanRAGE_Engine/animations/tactical_sprint.anim.json`
+- **Size:** 4,554 bytes | **Lines:** 1 | **SHA-256:** 69406732df49
+
+### `TitanRAGE_Engine/Cargo.lock`
+- **Binary/Large Asset:** 160 bytes | **SHA-256:** b1541219db2f
+
+### `TitanRAGE_Engine/Cargo.toml`
+- **Size:** 87 bytes | **Lines:** 6 | **SHA-256:** 31636b61fb9d
+
+### `TitanRAGE_Engine/physics/active_ragdoll.cpp`
+- **Size:** 1,914 bytes | **Lines:** 66 | **SHA-256:** 21ffce93ad30
+- **Symbols & Entrypoints:**
+  - `double calculateTorque(const SpringDamper& sd, double displacement) {`
+  - `void stepRagdollJoint(Joint& joint, double dt) {`
+  - `void stepVehicleWheel(Wheel& wheel, double dt) {`
+  - `int main() {`
+
+### `TitanRAGE_Engine/physics/motion_matching.cpp`
+- **Size:** 2,138 bytes | **Lines:** 43 | **SHA-256:** 827f46f22cd2
+- **Symbols & Entrypoints:**
+  - `void generate_custom_animation(const std::string& name, float speed, float stride_height, const std::string& o`
+  - `int main() {`
+
+### `TitanRAGE_Engine/scripts/crowd_traffic.lua`
+- **Size:** 630 bytes | **Lines:** 14 | **SHA-256:** 999ba63e1e69
+- **Symbols & Entrypoints:**
+  - `function CrowdDirector:update_city_sector(gunshots_fired, rain_intensity)`
+
+### `TitanRAGE_Engine/scripts/mission_director.lua`
+- **Size:** 3,569 bytes | **Lines:** 83 | **SHA-256:** 8dca4cfd5626
+- **Symbols & Entrypoints:**
+  - `function updateWantedLevel(newLevel)`
+  - `function updateFlankingState(newState)`
+  - `function handleStateTransitions()`
+  - `function selfTest()`
+
+### `TitanRAGE_Engine/shaders/rage_atmosphere.wgsl`
+- **Size:** 797 bytes | **Lines:** 17 | **SHA-256:** f791e1afad96
+- **Symbols & Entrypoints:**
+  - `struct EnvUniforms { sun_dir: vec3<f32>, rain_wetness: f32, time: f32 };`
+  - `fn vs_main(@location(0) pos: vec3<f32>) -> @builtin(position) vec4<f32> {`
+  - `fn fs_main(@location(0) world_pos: vec3<f32>, @location(1) normal: vec3<f32>) -> @location(0) vec4<f32> {`
+
+### `TitanRAGE_Engine/shaders/volumetric_pbr.wgsl`
+- **Size:** 1,515 bytes | **Lines:** 46 | **SHA-256:** 8afd673be9ca
+- **Symbols & Entrypoints:**
+  - `fn vs_main(@builtin(vertex_index) vertexIndex : u32) -> @builtin(position) vec4<f32> {`
+  - `fn fs_main() -> @location(0) vec4<f32> {`
+
+### `TitanRAGE_Engine/src/arena_map.rs`
+- **Size:** 558 bytes | **Lines:** 11 | **SHA-256:** 59d234fb96b0
+- **Symbols & Entrypoints:**
+  - `pub const ARENA_SPAWNS: [(usize, usize); 9] = [(0, 7), (1, 4), (2, 1), (3, 6), (4, 3), (5, 0), (6, 5), (7, 2),`
+  - `pub const ARENA_OBJECTIVES: [(usize, usize); 9] = [(0, 2), (1, 8), (2, 5), (3, 1), (4, 7), (5, 4), (6, 0), (7,`
+  - `pub const COVER_PILLAR_COUNT: usize = 18;`
+  - `pub fn compute_state_hash(data: &[u8]) -> String {`
+
+### `TitanRAGE_Engine/src/main.rs`
+- **Size:** 965 bytes | **Lines:** 35 | **SHA-256:** 162404b43150
+- **Symbols & Entrypoints:**
+  - `fn main() {`
+  - `fn test_sector_streaming() {`
+  - `fn test_compute_state_hash() {`
+
+### `TitanRAGE_Godot4/scripts/heli_ai.gd`
+- **Size:** 863 bytes | **Lines:** 29 | **SHA-256:** ace48a4fa5a0
+- **Symbols & Entrypoints:**
+  - `extends Node3D`
+  - `var _angle: float = 0.0`
+  - `func _process(delta: float) -> void:`
+  - `var target_pos: Vector3 = target.global_transform.origin`
+  - `var desired_pos: Vector3 = target_pos + Vector3(`
+
+### `TitanRAGE_Godot4/scripts/player.gd`
+- **Size:** 2,291 bytes | **Lines:** 67 | **SHA-256:** 141fb2cf3ecc
+- **Symbols & Entrypoints:**
+  - `extends CharacterBody3D`
+  - `var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")`
+  - `var bob_time: float = 0.0`
+  - `var default_mesh_pos: Vector3`
+  - `func _ready() -> void:`
+  - `func _physics_process(delta: float) -> void:`
+  - `var current_speed: float = sprint_speed if Input.is_action_pressed("shift") else walk_speed`
+  - `var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")`
+  - `var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()`
+  - `func _apply_bobbing(delta: float) -> void:`
+  - `var is_moving: bool = velocity.length() > 0.1 and is_on_floor()`
+  - `var target_pos_y: float = default_mesh_pos.y + sin(bob_time * bob_freq) * bob_amp`
+  - `var target_pos_x: float = default_mesh_pos.x + cos(bob_time * bob_freq * 0.5) * bob_amp`
+
+### `train_lora.py`
+- **Size:** 2,365 bytes | **Lines:** 62 | **SHA-256:** 96d3bb37fea1
+- **Imports:** datasets, json, os, peft, torch, transformers
+- **Constants:** DATASET_PATH, OUTPUT_LORA, BASE_MODEL
+- **Function `def train_cartridge_lora()`**
+
+### `upgrade_pipeline_v2.py`
+- **Size:** 4,512 bytes | **Lines:** 96 | **SHA-256:** 5305d37bfca2
+- **Imports:** datasets, json, os, peft, torch, transformers
+- **Constants:** DATASET_PATH, OUTPUT_LORA, BASE_MODEL
+- **Function `def tokenize_chat(ex)`**
+
+### `upgrade_titan_rage_studio.py`
+- **Size:** 6,184 bytes | **Lines:** 134 | **SHA-256:** 542b52a0932b
+- **Imports:** auto_sync, json, kaggle_secrets, os, subprocess, urllib.request
+- **Constants:** BASE_DIR
+
+### `upgrade_v1_1.py`
+- **Size:** 1,681 bytes | **Lines:** 44 | **SHA-256:** 533c9af40eb3
+- **Imports:** os
+- **Constants:** WORK_DIR
