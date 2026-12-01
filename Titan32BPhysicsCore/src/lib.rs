@@ -2,7 +2,7 @@ use godot::prelude::*;
 
 // Expose the Sphere struct to Godot
 #[derive(GodotClass)]
-#[class(base=RefCounted)]
+#[class(no_init, base=RefCounted)] // <--- FIX ADDED HERE
 pub struct Sphere {
     #[export]
     pub radius: f32,
@@ -20,7 +20,7 @@ impl Sphere {
 
 // Expose the Pillar struct to Godot
 #[derive(GodotClass)]
-#[class(base=RefCounted)]
+#[class(no_init, base=RefCounted)] // <--- FIX ADDED HERE
 pub struct Pillar {
     #[export]
     pub radius: f32,
@@ -38,7 +38,7 @@ impl Pillar {
 
 // The physics math wrapper exposed to GDScript
 #[derive(GodotClass)]
-#[class(base=RefCounted)]
+#[class(no_init, base=RefCounted)] // <--- FIX ADDED HERE
 pub struct TitanPhysics {
     base: Base<RefCounted>,
 }
@@ -57,7 +57,7 @@ impl TitanPhysics {
         // Calculate future position
         let future_pos = sphere_bind.position + move_vector;
         
-        // Basic swept distance check (replace with your exact 3D math logic)
+        // Basic swept distance check
         let distance = future_pos.distance_to(pillar_bind.position);
         
         // Check if collision will happen within the next movement tick
