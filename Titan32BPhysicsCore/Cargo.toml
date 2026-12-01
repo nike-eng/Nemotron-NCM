@@ -8,3 +8,4 @@ crate-type = ["cdylib"]
 
 [dependencies]
 godot = { version = "0.2", features = ["experimental-godot-api"] }
+godot = { version = "0.2.4", features = ["experimental-wasm"] }
