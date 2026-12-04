@@ -23,6 +23,15 @@ jobs:
           cd Titan32BPhysicsCore
           cargo build --target wasm32-unknown-unknown --release
 
+      - name: Organize Web Files
+        run: |
+          # Create a clean bin folder for the .wasm file
+          mkdir -p bin
+          # Copy the compiled wasm file to the bin folder
+          cp Titan32BPhysicsCore/target/wasm32-unknown-unknown/release/titan32b_physics_core.wasm bin/
+          # Create a .gdignore file so Godot skips the massive target folder
+          touch Titan32BPhysicsCore/target/.gdignore
+
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v1
         with:
