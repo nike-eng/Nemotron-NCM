@@ -29,10 +29,14 @@ jobs:
           version: 4.2.1
           use-dotnet: false
 
+      - name: Import Project
+        run: |
+          godot --headless --path . --import
+
       - name: Export Web Build
         run: |
           mkdir -p build/web
-          godot --headless --export-release "Web" build/web/index.html
+          godot --headless --path . --export-release "Web" build/web/index.html
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
