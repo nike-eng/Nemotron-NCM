@@ -29,7 +29,11 @@ jobs:
       - name: Organize Web Files
         run: |
           mkdir -p bin
+          # Copy the web build to the bin
           cp Titan32BPhysicsCore/target/wasm32-unknown-unknown/release/titan32b_physics_core.wasm bin/
+          # Copy the Linux build to the bin so the editor can read it
+          cp Titan32BPhysicsCore/target/release/libtitan32b_physics_core.so bin/
+          # Now that they are safely in the bin folder, ignore the massive target folder
           touch Titan32BPhysicsCore/target/.gdignore
 
       - name: Setup Godot
