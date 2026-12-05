@@ -5,45 +5,89 @@ on:
     branches: [ main ]
 
 jobs:
-  export-and-deploy:
+  build-native:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+      
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+      
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Titan32BPhysicsCore
+          
+      - name: Build Rust Physics (Native)
+        run: |
+          cd Titan32BPhysicsCore
+          cargo build --release
 
+      - name: Upload Native Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-lib
+          path: Titan32BPhysicsCore/target/release/libtitan32b_physics_core.so
+
+  build-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
-
-      - name: Build Rust Physics (Native + WASM)
+          
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Titan32BPhysicsCore
+          
+      - name: Build Rust Physics (WASM)
         run: |
           cd Titan32BPhysicsCore
-          # Build for Web
           cargo build --target wasm32-unknown-unknown --release
-          # Build for the Linux Editor (so Godot can read the classes)
-          cargo build --release
 
-      - name: Organize Web Files
-        run: |
-          mkdir -p bin
-          # Copy the web build to the bin
-          cp Titan32BPhysicsCore/target/wasm32-unknown-unknown/release/titan32b_physics_core.wasm bin/
-          # Copy the Linux build to the bin so the editor can read it
-          cp Titan32BPhysicsCore/target/release/libtitan32b_physics_core.so bin/
-          # Now that they are safely in the bin folder, ignore the massive target folder
-          touch Titan32BPhysicsCore/target/.gdignore
+      - name: Upload WASM Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wasm-lib
+          path: Titan32BPhysicsCore/target/wasm32-unknown-unknown/release/titan32b_physics_core.wasm
+
+  export-and-deploy:
+    needs: [build-native, build-wasm]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45 # Fail fast instead of waiting 6 hours
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download Native Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: native-lib
+          path: bin
+
+      - name: Download WASM Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: wasm-lib
+          path: bin
 
       - name: Setup Godot
-        uses: chickensoft-games/setup-godot@v1
+        uses: chickensoft-games/setup-godot@v2
         with:
           version: 4.2.1
           use-dotnet: false
 
       - name: Import Project
         run: |
+          touch Titan32BPhysicsCore/target/.gdignore
           godot --headless --path . --import
 
       - name: Export Web Build
@@ -52,7 +96,7 @@ jobs:
           godot --headless --path . --export-release "Web" build/web/index.html
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./build/web
