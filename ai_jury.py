@@ -10,32 +10,79 @@ if not API_KEY:
     print("❌ Error: Please set your OPENROUTER_API_KEY environment variable.")
     sys.exit(1)
 
-def ask_ai(model_preferences, system_prompt, user_prompt):
-    """Tries a list of models in order until one succeeds (handles rate limits)."""
-    for model in model_preferences:
-        response = requests.post(
-            url="https://openrouter.ai/api/v1/chat/completions",
-            headers={
-                "Authorization": f"Bearer {API_KEY}",
-                "Content-Type": "application/json"
-            },
-            data=json.dumps({
-                "model": model,
-                "max_tokens": 2000,
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt}
-                ]
+def fetch_free_models():
+    """Queries OpenRouter for all currently available free models."""
+    print("🔍 Fetching live list of free models from OpenRouter...")
+    response = requests.get(
+        "https://openrouter.ai/api/v1/models",
+        headers={"Authorization": f"Bearer {API_KEY}"}
+    )
+    if response.status_code != 200:
+        print(f"❌ Failed to fetch model list: {response.text}")
+        return []
+    
+    all_models = response.json().get("data", [])
+    free_models = []
+    for m in all_models:
+        model_id = m.get("id", "")
+        if model_id.endswith(":free"):
+            free_models.append({
+                "id": model_id,
+                "name": m.get("name", ""),
+                "context": m.get("context_length", 0)
             })
-        )
+    print(f"✅ Found {len(free_models)} free models.")
+    return free_models
 
-        if response.status_code == 200:
-            return response.json()["choices"][0]["message"]["content"]
-        
-        # If it's a rate limit or model unavailable, try the next one
-        print(f"⚠️ Model {model} failed (Status {response.status_code}). Trying next...")
-        
-    return "❌ All preferred models failed for this task."
+def pick_best_models(free_models):
+    """Selects the best free models for coding, architecture, and research."""
+    # Sort by context length to prioritize larger, more capable models
+    sorted_models = sorted(free_models, key=lambda x: x["context"], reverse=True)
+    
+    # Define keyword priorities for each role
+    coder_keywords = ["coder", "code", "deepseek", "qwen"]
+    architect_keywords = ["llama", "nemotron", "mistral", "trinity"]
+    researcher_keywords = ["gemini", "google", "gemma", "mini"]
+
+    def find_best(keywords):
+        for m in sorted_models:
+            name_lower = m["name"].lower()
+            if any(k in name_lower for k in keywords):
+                return m["id"]
+        return sorted_models[0]["id"] if sorted_models else None
+
+    coder = find_best(coder_keywords)
+    architect = find_best(architect_keywords)
+    researcher = find_best(researcher_keywords)
+    
+    print(f"🧠 Selected Coder Model: {coder}")
+    print(f"🏛️ Selected Architect Model: {architect}")
+    print(f"🔬 Selected Researcher Model: {researcher}")
+    
+    return coder, architect, researcher
+
+def ask_ai(model, system_prompt, user_prompt):
+    """Sends a prompt to a specific model via OpenRouter."""
+    response = requests.post(
+        url="https://openrouter.ai/api/v1/chat/completions",
+        headers={
+            "Authorization": f"Bearer {API_KEY}",
+            "Content-Type": "application/json"
+        },
+        data=json.dumps({
+            "model": model,
+            "max_tokens": 2000,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt}
+            ]
+        })
+    )
+
+    if response.status_code != 200:
+        return f"❌ API Error: {response.text}"
+
+    return response.json()["choices"][0]["message"]["content"]
 
 def run_jury(filepath):
     try:
@@ -46,33 +93,24 @@ def run_jury(filepath):
         return
 
     print(f"📄 Reading file: {filepath} ({len(code_content)} characters)\n")
-    print("⚡ Phase 1: Launching Independent Blind Reviews (Using Top Free Models)...")
 
-    # Best free models for each specialized role, with fallbacks
-    deepseek_models = [
-        "qwen/qwen3-coder:free", 
-        "minimax/minimax-m2.5:free", 
-        "openrouter/free"
-    ]
-    gemini_models = [
-        "cohere/north-mini-code:free", 
-        "poolside/laguna-xs-2.1:free", 
-        "openrouter/free"
-    ]
-    claude_models = [
-        "meta-llama/llama-3.3-70b-instruct:free", 
-        "nvidia/nemotron-3-super-120b-a12b:free", 
-        "openrouter/free"
-    ]
+    # Step 1: Fetch live free models and pick the best ones
+    free_models = fetch_free_models()
+    if not free_models:
+        print("❌ No free models available right now. Try again later.")
+        return
+    coder_model, architect_model, researcher_model = pick_best_models(free_models)
+
+    print("\n⚡ Phase 1: Launching Independent Blind Reviews...")
 
     claude_prompt = "You are the Lead Systems Architect. Review this code focusing on overall architecture, GDExtension integration logic, and high-level design flaws. Cite specific lines of code."
     deepseek_prompt = "You are a Rust Systems Engineer. Review this code focusing strictly on memory safety, zero-cost abstractions, idiomatic Rust, and performance bottlenecks. Cite specific lines of code."
     gemini_prompt = "You are a Cross-Platform Researcher. Review this code focusing on WebAssembly (wasm32) compatibility, cross-platform issues, and Godot 4 API best practices. Cite specific lines of code."
 
     with ThreadPoolExecutor() as executor:
-        future_claude = executor.submit(ask_ai, claude_models, claude_prompt, code_content)
-        future_deepseek = executor.submit(ask_ai, deepseek_models, deepseek_prompt, code_content)
-        future_gemini = executor.submit(ask_ai, gemini_models, gemini_prompt, code_content)
+        future_claude = executor.submit(ask_ai, architect_model, claude_prompt, code_content)
+        future_deepseek = executor.submit(ask_ai, coder_model, deepseek_prompt, code_content)
+        future_gemini = executor.submit(ask_ai, researcher_model, gemini_prompt, code_content)
 
         claude_review = future_claude.result()
         deepseek_review = future_deepseek.result()
@@ -116,14 +154,9 @@ def run_jury(filepath):
     {claude_review}
     """
 
-    judge_models = [
-        "nvidia/nemotron-3-super-120b-a12b:free",
-        "qwen/qwen3-coder:free",
-        "openrouter/free"
-    ]
-
+    # Use the architect model as the judge for the final synthesis
     final_verdict = ask_ai(
-        judge_models,
+        architect_model,
         "You are an adversarial code reviewer. Find flaws in the other reviews and output the final corrected code.",
         adversarial_debate_prompt
     )
