@@ -2,13 +2,13 @@ import os
 import sys
 import json
 import requests
+from concurrent.futures import ThreadPoolExecutor
 
 # Get your free key from https://openrouter.ai/
 API_KEY = os.environ.get("OPENROUTER_API_KEY")
 
 if not API_KEY:
     print("❌ Error: Please set your OPENROUTER_API_KEY environment variable.")
-    print("Run: export OPENROUTER_API_KEY='your-key-here'")
     sys.exit(1)
 
 def ask_ai(model, system_prompt, user_prompt):
@@ -29,13 +29,11 @@ def ask_ai(model, system_prompt, user_prompt):
     )
     
     if response.status_code != 200:
-        print(f"❌ Error with {model}: {response.text}")
-        return "Error."
+        return f"❌ API Error: {response.text}"
         
     return response.json()["choices"][0]["message"]["content"]
 
 def run_jury(filepath):
-    # 1. Read the code file
     try:
         with open(filepath, "r") as f:
             code_content = f.read()
@@ -45,51 +43,66 @@ def run_jury(filepath):
 
     print(f"📄 Reading file: {filepath} ({len(code_content)} characters)\n")
 
-    # 2. DeepSeek Review (Rust & Performance)
-    print("🧠 DeepSeek is reviewing syntax, safety, and performance...")
-    ds_prompt = "Review this code. Focus strictly on Rust memory safety, zero-cost abstractions, and performance bottlenecks."
-    ds_review = ask_ai("deepseek/deepseek-coder", ds_prompt, code_content)
-    print("✅ DeepSeek finished.\n")
-
-    # 3. Claude Review (Architecture & Logic)
-    print("🏛️ Claude is reviewing architecture and logic...")
-    claude_prompt = "Review this code. Focus on Godot 4 GDExtension integration, architectural flaws, and edge cases."
-    claude_review = ask_ai("anthropic/claude-3.5-sonnet", claude_prompt, code_content)
-    print("✅ Claude finished.\n")
-
-    # 4. Gemini Review (Researcher)
-    print("🔬 Gemini is researching WebAssembly and cross-platform compatibility...")
-    gemini_prompt = "Review this code. Focus on WebAssembly (wasm32) compatibility, cross-platform issues, and best practices."
-    gemini_review = ask_ai("google/gemini-pro-1.5", gemini_prompt, code_content)
-    print("✅ Gemini finished.\n")
-
-    # 5. The Debate (Claude synthesizes and finds mistakes)
-    print("⚖️ Starting the Debate... Claude is now cross-checking DeepSeek and Gemini's findings...")
+    # ==========================================
+    # PHASE 1: SPECIALIZED BLIND REVIEWS
+    # (Run in parallel so they don't influence each other)
+    # ==========================================
+    print("⚡ Phase 1: Launching Independent Blind Reviews (Parallel)...")
     
-    debate_prompt = f"""
-    I have code that was reviewed by two other AI agents. 
+    claude_prompt = "You are the Lead Systems Architect. Review this code focusing on overall architecture, GDExtension integration logic, and high-level design flaws. Cite specific lines of code."
+    deepseek_prompt = "You are a Rust Systems Engineer. Review this code focusing strictly on memory safety, zero-cost abstractions, idiomatic Rust, and performance bottlenecks. Cite specific lines of code."
+    gemini_prompt = "You are a Cross-Platform Researcher. Review this code focusing on WebAssembly (wasm32) compatibility, cross-platform issues, and Godot 4 API best practices. Cite specific lines of code."
+
+    # We use a ThreadPoolExecutor to query all three AIs at the exact same time
+    with ThreadPoolExecutor() as executor:
+        future_claude = executor.submit(ask_ai, "~anthropic/claude-sonnet-latest", claude_prompt, code_content)
+        future_deepseek = executor.submit(ask_ai, "deepseek/deepseek-v4-pro", deepseek_prompt, code_content)
+        future_gemini = executor.submit(ask_ai, "~google/gemini-pro-latest", gemini_prompt, code_content)
+
+        claude_review = future_claude.result()
+        deepseek_review = future_deepseek.result()
+        gemini_review = future_gemini.result()
+
+    print("✅ Phase 1 Complete: Blind reviews gathered.\n")
+
+    # ==========================================
+    # PHASE 2: ADVERSARIAL DEBATE & SYNTHESIS
+    # (Claude cross-examines the others and catches lies)
+    # ==========================================
+    print("⚔️ Phase 2: Adversarial Debate. Claude is cross-examining DeepSeek and Gemini...")
     
-    YOUR TASK:
-    1. Read the original code.
-    2. Read the reviews from DeepSeek and Gemini.
-    3. Find any mistakes, hallucinations, or bad advice in their reviews.
-    4. Provide the final, corrected version of the code.
+    # The "Truth over Helpfulness" prompt stops the AI from being polite and agreeing with bad code
+    adversarial_debate_prompt = f"""
+    You are the Adversarial Judge. You have the original code and three independent reviews from DeepSeek, Gemini, and yourself (Claude).
+    
+    YOUR MISSION: Truth over helpfulness. Do not agree just to be polite. If an agent made a mistake, you must expose it.
+    
+    1. CROSS-EXAMINE: Identify specific errors, hallucinations, or bad advice in DeepSeek's and Gemini's reviews. If they lied or made a mistake, call it out explicitly.
+    2. DEFEND/VALIDATE: Check your own review. If you were wrong, admit it and correct it.
+    3. SYNTHESIZE: Provide the final, corrected, production-ready code based ONLY on verified facts.
 
     --- ORIGINAL CODE ---
     {code_content}
 
     --- DEEPSEEK'S REVIEW (Rust/Performance) ---
-    {ds_review}
+    {deepseek_review}
 
     --- GEMINI'S REVIEW (WebAssembly/Cross-Platform) ---
     {gemini_review}
+
+    --- YOUR REVIEW (Architecture) ---
+    {claude_review}
     """
     
-    final_verdict = ask_ai("anthropic/claude-3.5-sonnet", "You are the lead architect. Synthesize these reviews, catch the other AIs' mistakes, and output the final code.", debate_prompt)
+    final_verdict = ask_ai(
+        "~anthropic/claude-sonnet-latest", 
+        "You are an adversarial code reviewer. Find the flaws in the other reviews and output the final corrected code.", 
+        adversarial_debate_prompt
+    )
     
-    print("\n" + "="*50)
-    print("🏆 FINAL JURY VERDICT (From Claude)")
-    print("="*50 + "\n")
+    print("\n" + "="*60)
+    print("🏆 FINAL JURY VERDICT (Adversarial Synthesis)")
+    print("="*60 + "\n")
     print(final_verdict)
 
 if __name__ == "__main__":
