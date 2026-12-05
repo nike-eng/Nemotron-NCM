@@ -1,0 +1,26 @@
+name: Run AI Jury
+
+on:
+  workflow_dispatch: # This lets you click a button to run it manually
+  push:
+    branches: [ main ]
+
+jobs:
+  review-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Run the AI Swarm
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python ai_jury.py
