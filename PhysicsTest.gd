@@ -4,8 +4,13 @@ func _ready():
 	print("--- Testing Rust Physics Engine ---")
 	
 	# Create instances of the Rust structs
-	var my_sphere = Sphere.new(1.0, Vector3(0, 0, 0))
-	var my_pillar = Pillar.new(2.0, Vector3(0.0, 0, 0)) # Moved pillar closer for test
+	var my_sphere = Sphere.new()
+	my_sphere.radius = 1.0
+	my_sphere.position = Vector3(0, 0, 0)
+	
+	var my_pillar = Pillar.new()
+	my_pillar.radius = 2.0
+	my_pillar.position = Vector3(5, 0, 0) # Moved pillar to x=5 for the test
 	
 	# Move the sphere forward by 3 units
 	var move_vector = Vector3(3, 0, 0)
