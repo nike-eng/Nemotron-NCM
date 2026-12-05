@@ -25,11 +25,20 @@ jobs:
           cargo build 
           cargo build --target wasm32-unknown-unknown --release
 
-      - name: Move Files to bin
+      - name: Organize Files (CRITICAL FIX)
         run: |
           mkdir -p bin
           cp Titan32BPhysicsCore/target/debug/libtitan32b_physics_core.so bin/
           cp Titan32BPhysicsCore/target/wasm32-unknown-unknown/release/titan32b_physics_core.wasm bin/
+          
+          # 1. Move the .gdextension file to the root so Godot loads it FIRST
+          cp Titan32BPhysicsCore/TitanPhysics.gdextension ./TitanPhysics.gdextension
+          
+          # 2. Fix the missing quotes in the version string
+          sed -i 's/compatibility_minimum = 4.2/compatibility_minimum = "4.2"/' ./TitanPhysics.gdextension
+          
+          # 3. Tell Godot to ignore the huge Rust target folder
+          touch Titan32BPhysicsCore/target/.gdignore
 
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
@@ -37,13 +46,10 @@ jobs:
           version: 4.2.1
           use-dotnet: false
 
-      - name: Import Project
-        run: |
-          godot --headless --path . --import --verbose
-
       - name: Export Web Build
         run: |
           mkdir -p build/web
+          # We skip --import entirely and let the exporter handle initialization
           godot --headless --path . --export-release "Web" build/web/index.html
 
       - name: Deploy to GitHub Pages
