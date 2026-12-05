@@ -87,7 +87,6 @@ jobs:
 
       - name: Import Project
         run: |
-          touch Titan32BPhysicsCore/target/.gdignore
           godot --headless --path . --import
 
       - name: Export Web Build
