@@ -1,0 +1,44 @@
+name: AI Self-Healing Codebase
+
+on:
+  workflow_dispatch: # Run manually from the Actions tab
+  schedule:
+    - cron: '0 0 * * 0' # Or run automatically every Sunday at midnight
+
+jobs:
+  heal-code:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Needed to push changes back to the repo
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Python Dependencies
+        run: pip install requests
+
+      - name: Run AI Jury & Test Code
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python ai_jury.py
+
+      - name: Commit and Push if AI Won
+        run: |
+          git config --global user.name "TitanRAGE AI Bot"
+          git config --global user.email "bot@titanrage.ai"
+          # Check if the file was modified
+          if [[ -n $(git status -s) ]]; then
+            git add Titan32BPhysicsCore/src/main.rs
+            git commit -m "🤖 Auto-heal: AI Jury successfully passed all tests and improved the code."
+            git push
+          else
+            echo "No changes made. The original code survived."
+          fi
