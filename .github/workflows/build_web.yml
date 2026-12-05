@@ -1,4 +1,4 @@
-name: Deploy Godot Web Game
+name: Deploy TITANRAGE Engine
 
 on:
   push:
