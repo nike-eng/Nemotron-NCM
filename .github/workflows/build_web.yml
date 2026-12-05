@@ -5,62 +5,7 @@ on:
     branches: [ main ]
 
 jobs:
-  build-native:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      
-      - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
-      
-      - name: Rust Cache
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: Titan32BPhysicsCore
-          
-      - name: Build Rust Physics (Native Debug)
-        run: |
-          cd Titan32BPhysicsCore
-          # Build debug instead of release so Godot's importer can find the classes
-          cargo build 
-
-      - name: Upload Native Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: native-lib
-          # Upload the debug .so file
-          path: Titan32BPhysicsCore/target/debug/libtitan32b_physics_core.so
-
-  build-wasm:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      
-      - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-          
-      - name: Rust Cache
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: Titan32BPhysicsCore
-          
-      - name: Build Rust Physics (WASM)
-        run: |
-          cd Titan32BPhysicsCore
-          cargo build --target wasm32-unknown-unknown --release
-
-      - name: Upload WASM Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: wasm-lib
-          path: Titan32BPhysicsCore/target/wasm32-unknown-unknown/release/titan32b_physics_core.wasm
-
   export-and-deploy:
-    needs: [build-native, build-wasm]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -69,17 +14,22 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Download Native Artifact
-        uses: actions/download-artifact@v4
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
         with:
-          name: native-lib
-          path: bin
+          targets: wasm32-unknown-unknown
 
-      - name: Download WASM Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: wasm-lib
-          path: bin
+      - name: Build Rust Physics (Native + WASM)
+        run: |
+          cd Titan32BPhysicsCore
+          cargo build 
+          cargo build --target wasm32-unknown-unknown --release
+
+      - name: Move Files to bin
+        run: |
+          mkdir -p bin
+          cp Titan32BPhysicsCore/target/debug/libtitan32b_physics_core.so bin/
+          cp Titan32BPhysicsCore/target/wasm32-unknown-unknown/release/titan32b_physics_core.wasm bin/
 
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
@@ -89,8 +39,7 @@ jobs:
 
       - name: Import Project
         run: |
-          # No need to touch .gdignore anymore, the target folder doesn't exist in this job!
-          godot --headless --path . --import
+          godot --headless --path . --import --verbose
 
       - name: Export Web Build
         run: |
