@@ -21,6 +21,8 @@ def ask_ai(model, system_prompt, user_prompt):
         },
         data=json.dumps({
             "model": model,
+            # We limit the tokens to 1500 so OpenRouter doesn't reject the request
+            "max_tokens": 1500, 
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
@@ -45,15 +47,13 @@ def run_jury(filepath):
 
     # ==========================================
     # PHASE 1: SPECIALIZED BLIND REVIEWS
-    # (Run in parallel so they don't influence each other)
     # ==========================================
-    print("⚡ Phase 1: Launching Independent Blind Reviews (Parallel)...")
+    print("⚡ Phase 1: Launching Independent Blind Reviews...")
     
     claude_prompt = "You are the Lead Systems Architect. Review this code focusing on overall architecture, GDExtension integration logic, and high-level design flaws. Cite specific lines of code."
     deepseek_prompt = "You are a Rust Systems Engineer. Review this code focusing strictly on memory safety, zero-cost abstractions, idiomatic Rust, and performance bottlenecks. Cite specific lines of code."
     gemini_prompt = "You are a Cross-Platform Researcher. Review this code focusing on WebAssembly (wasm32) compatibility, cross-platform issues, and Godot 4 API best practices. Cite specific lines of code."
 
-    # We use a ThreadPoolExecutor to query all three AIs at the exact same time
     with ThreadPoolExecutor() as executor:
         future_claude = executor.submit(ask_ai, "~anthropic/claude-sonnet-latest", claude_prompt, code_content)
         future_deepseek = executor.submit(ask_ai, "deepseek/deepseek-v4-pro", deepseek_prompt, code_content)
@@ -63,34 +63,46 @@ def run_jury(filepath):
         deepseek_review = future_deepseek.result()
         gemini_review = future_gemini.result()
 
-    print("✅ Phase 1 Complete: Blind reviews gathered.\n")
+    # PRINT THE INDIVIDUAL REVIEWS SO YOU CAN SEE THEM IN THE LOGS
+    print("\n" + "="*40)
+    print("🧠 DEEPSEEK'S REVIEW (Rust)")
+    print("="*40)
+    print(deepseek_review)
+    
+    print("\n" + "="*40)
+    print("🔬 GEMINI'S REVIEW (WebAssembly)")
+    print("="*40)
+    print(gemini_review)
+    
+    print("\n" + "="*40)
+    print("🏛️ CLAUDE'S REVIEW (Architecture)")
+    print("="*40)
+    print(claude_review)
 
     # ==========================================
     # PHASE 2: ADVERSARIAL DEBATE & SYNTHESIS
-    # (Claude cross-examines the others and catches lies)
     # ==========================================
-    print("⚔️ Phase 2: Adversarial Debate. Claude is cross-examining DeepSeek and Gemini...")
+    print("\n⚔️ Phase 2: Adversarial Debate. Claude is cross-examining DeepSeek and Gemini...")
     
-    # The "Truth over Helpfulness" prompt stops the AI from being polite and agreeing with bad code
     adversarial_debate_prompt = f"""
     You are the Adversarial Judge. You have the original code and three independent reviews from DeepSeek, Gemini, and yourself (Claude).
     
     YOUR MISSION: Truth over helpfulness. Do not agree just to be polite. If an agent made a mistake, you must expose it.
     
-    1. CROSS-EXAMINE: Identify specific errors, hallucinations, or bad advice in DeepSeek's and Gemini's reviews. If they lied or made a mistake, call it out explicitly.
-    2. DEFEND/VALIDATE: Check your own review. If you were wrong, admit it and correct it.
-    3. SYNTHESIZE: Provide the final, corrected, production-ready code based ONLY on verified facts.
+    1. CROSS-EXAMINE: Identify specific errors, hallucinations, or bad advice in DeepSeek's and Gemini's reviews.
+    2. DEFEND/VALIDATE: Check your own review. If you were wrong, admit it.
+    3. SYNTHESIZE: Provide the final, corrected, production-ready code based on verified facts.
 
     --- ORIGINAL CODE ---
     {code_content}
 
-    --- DEEPSEEK'S REVIEW (Rust/Performance) ---
+    --- DEEPSEEK'S REVIEW ---
     {deepseek_review}
 
-    --- GEMINI'S REVIEW (WebAssembly/Cross-Platform) ---
+    --- GEMINI'S REVIEW ---
     {gemini_review}
 
-    --- YOUR REVIEW (Architecture) ---
+    --- YOUR REVIEW ---
     {claude_review}
     """
     
