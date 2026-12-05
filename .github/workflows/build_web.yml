@@ -19,38 +19,44 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
 
-      - name: Build Rust Physics (Native + WASM)
+      - name: Build Rust Physics
         run: |
           cd Titan32BPhysicsCore
           cargo build 
           cargo build --target wasm32-unknown-unknown --release
 
-      - name: Organize Files (CRITICAL FIX)
+      - name: Organize Files
         run: |
           mkdir -p bin
           cp Titan32BPhysicsCore/target/debug/libtitan32b_physics_core.so bin/
           cp Titan32BPhysicsCore/target/wasm32-unknown-unknown/release/titan32b_physics_core.wasm bin/
           
-          # 1. Move the .gdextension file to the root so Godot loads it FIRST
+          # Move and fix the gdextension file
           cp Titan32BPhysicsCore/TitanPhysics.gdextension ./TitanPhysics.gdextension
-          
-          # 2. Fix the missing quotes in the version string
-          sed -i 's/compatibility_minimum = 4.2/compatibility_minimum = "4.2"/' ./TitanPhysics.gdextension
-          
-          # 3. Tell Godot to ignore the huge Rust target folder
+          sed -i 's/compatibility_minimum = 4.2/compatibility_minimum = "4.3"/' ./TitanPhysics.gdextension
           touch Titan32BPhysicsCore/target/.gdignore
 
+      # UPDATED: Using Godot 4.3 to match the Rust gdext build
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.2.1
+          version: 4.3.0
           use-dotnet: false
+
+      # NEW: Download the export templates for Godot 4.3
+      - name: Install Export Templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.3.stable
+          wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -O /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/templates
+          cp /tmp/templates/templates/web_dlink_debug.zip ~/.local/share/godot/export_templates/4.3.stable/
+          cp /tmp/templates/templates/web_dlink_release.zip ~/.local/share/godot/export_templates/4.3.stable/
 
       - name: Export Web Build
         run: |
           mkdir -p build/web
-          # We skip --import entirely and let the exporter handle initialization
-          godot --headless --path . --export-release "Web" build/web/index.html
+          # The '|| exit 1' ensures the GitHub Action turns red if the export fails
+          godot --headless --path . --export-release "Web" build/web/index.html || exit 1
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
