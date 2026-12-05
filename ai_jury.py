@@ -8,7 +8,7 @@ API_KEY = os.environ.get("OPENROUTER_API_KEY")
 
 if not API_KEY:
     print("❌ Error: Please set your OPENROUTER_API_KEY environment variable.")
-    print("Run: export OPENROUTER_API_KEY='sk-or-v1-...'")
+    print("Run: export OPENROUTER_API_KEY='your-key-here'")
     sys.exit(1)
 
 def ask_ai(model, system_prompt, user_prompt):
