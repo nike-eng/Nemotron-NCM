@@ -19,16 +19,18 @@ jobs:
         with:
           workspaces: Titan32BPhysicsCore
           
-      - name: Build Rust Physics (Native)
+      - name: Build Rust Physics (Native Debug)
         run: |
           cd Titan32BPhysicsCore
-          cargo build --release
+          # Build debug instead of release so Godot's importer can find the classes
+          cargo build 
 
       - name: Upload Native Artifact
         uses: actions/upload-artifact@v4
         with:
           name: native-lib
-          path: Titan32BPhysicsCore/target/release/libtitan32b_physics_core.so
+          # Upload the debug .so file
+          path: Titan32BPhysicsCore/target/debug/libtitan32b_physics_core.so
 
   build-wasm:
     runs-on: ubuntu-latest
@@ -60,7 +62,7 @@ jobs:
   export-and-deploy:
     needs: [build-native, build-wasm]
     runs-on: ubuntu-latest
-    timeout-minutes: 45 # Fail fast instead of waiting 6 hours
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
@@ -87,6 +89,7 @@ jobs:
 
       - name: Import Project
         run: |
+          # No need to touch .gdignore anymore, the target folder doesn't exist in this job!
           godot --headless --path . --import
 
       - name: Export Web Build
