@@ -1,0 +1,63 @@
+name: Deploy TITANRAGE Engine
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  export-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Build Rust Physics
+        run: |
+          cd Titan32BPhysicsCore
+          cargo build 
+          cargo build --target wasm32-unknown-unknown --release
+
+      - name: Organize Files
+        run: |
+          mkdir -p bin
+          cp Titan32BPhysicsCore/target/debug/libtitan32b_physics_core.so bin/
+          cp Titan32BPhysicsCore/target/wasm32-unknown-unknown/release/titan32b_physics_core.wasm bin/
+          
+          # USE mv INSTEAD OF cp to prevent double-loading
+          mv Titan32BPhysicsCore/TitanPhysics.gdextension ./TitanPhysics.gdextension
+          sed -i 's/compatibility_minimum = 4.2/compatibility_minimum = "4.3"/' ./TitanPhysics.gdextension
+          
+          touch Titan32BPhysicsCore/target/.gdignore
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+
+      - name: Install Export Templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.3.stable
+          wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -O /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/templates
+          # COPY ALL WEB TEMPLATES to fix the missing nothreads error
+          cp /tmp/templates/templates/web_*.zip ~/.local/share/godot/export_templates/4.3.stable/
+
+      - name: Export Web Build
+        run: |
+          mkdir -p build/web
+          godot --headless --path . --export-release "Web" build/web/index.html || exit 1
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web

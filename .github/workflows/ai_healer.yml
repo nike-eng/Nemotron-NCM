@@ -1,0 +1,53 @@
+name: AI Self-Healing Codebase
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 0'
+
+jobs:
+  heal-code:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11' # <--- FIXED: nvd-claude-proxy requires >=3.11
+
+      - name: Install Python Dependencies
+        run: pip install requests nim-claude-proxy # <--- FIXED: Updated package name
+
+      - name: Start Claude Proxy (NVIDIA NIM)
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          # Start the proxy in the background
+          nim proxy > proxy.log 2>&1 &
+          # Wait a few seconds for it to initialize
+          sleep 5
+
+      - name: Run AI Jury & Test Code
+        env:
+          GH_MODELS_TOKEN: ${{ secrets.GH_MODELS_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: python -u ai_jury.py
+
+      - name: Commit and Push if AI Won
+        run: |
+          git config --global user.name "TitanRAGE AI Bot"
+          git config --global user.email "bot@titanrage.ai"
+          if git diff --quiet Titan32BPhysicsCore/src/main.rs; then
+            echo "No changes made to main.rs. The original code survived."
+          else
+            git add Titan32BPhysicsCore/src/main.rs
+            git commit -m "🤖 Auto-heal: AI Jury improved the code."
+            git push
+          fi
