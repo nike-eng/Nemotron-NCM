@@ -2,7 +2,7 @@ import ast, hashlib, json, re, subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT_DIR = Path('/kaggle/working/AI_Cyberdeck')
+ROOT_DIR = Path(__file__).resolve().parent
 OUTPUT_FILE = ROOT_DIR / 'PROJECT_BLUEPRINT.md'
 IGNORE_DIRS = {'.git', '__pycache__', '.ipynb_checkpoints', 'target', 'node_modules', '.godot'}
 BT = chr(96)
@@ -147,7 +147,7 @@ def generate_project_blueprint():
         f'> **Auto-Generated Exhaustive System Manifest** | **Updated:** {now} | **Branch:** {branch} ({head})',
         '', '## 1. Interactive AST Dependency Graph', '', f'{fence}mermaid', 'graph TD', mermaid, f'{fence}',
         '', '## 2. Live Repository Telemetry',
-        f'- **Working Dir:** /kaggle/working/AI_Cyberdeck | **HF Cache:** /tmp/hf_cache',
+        f'- **Working Dir:** {ROOT_DIR} | **HF Cache:** /tmp/hf_cache',
         f'- **Tracked Files:** {len(files)} ({ext_str}) | **Total LOC:** {tot_loc:,} ({tot_bytes/1024:.1f} KB)',
         '', '## 3. LoRA Adapter & Verified Dataset Status', _lora_and_ds(),
         '', '## 4. Complete File Tree', NL.join(_dir_tree(ROOT_DIR)),
