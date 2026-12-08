@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-06 16:17:40 UTC | **Branch:** main (23b3c1a)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-08 16:34:12 UTC | **Branch:** main (fbb8ec3)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -41,8 +41,8 @@ graph TD
 ```
 
 ## 2. Live Repository Telemetry
-- **Working Dir:** /kaggle/working/AI_Cyberdeck | **HF Cache:** /tmp/hf_cache
-- **Tracked Files:** 134 (.py: 52, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .json: 4, .yml: 3, .gd: 3, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .jsonl: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 62,030 (54019.9 KB)
+- **Working Dir:** /home/runner/work/Nemotron-NCM/Nemotron-NCM | **HF Cache:** /tmp/hf_cache
+- **Tracked Files:** 135 (.py: 52, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .yml: 4, .json: 4, .gd: 3, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .jsonl: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 62,032 (54021.4 KB)
 
 ## 3. LoRA Adapter & Verified Dataset Status
 - **LoRA Adapter:** `titan_engine_lora/` | Base: `Qwen/Qwen2.5-Coder-7B-Instruct` | r=16, alpha=32
@@ -53,7 +53,8 @@ graph TD
 │   └── **workflows/**
 │       ├── `ai_healer.yml` (1.5 KB)
 │       ├── `build_web.yml` (2.1 KB)
-│       └── `steam_release.yml` (1.0 KB)
+│       ├── `steam_release.yml` (1.0 KB)
+│       └── `update_blueprint.yml` (1.5 KB)
 ├── **.gradio/**
 │   └── `certificate.pem` (1.9 KB)
 ├── **CyberArenaEngine/**
@@ -223,18 +224,12 @@ graph TD
 └── `upgrade_v1_1.py` (1.6 KB)
 
 ## 5. Recent Git Commits
-- 23b3c1a (2026-12-06) — Run ai_jury.py in unbuffered mode
-- b1cad20 (2026-12-06) — Fix import statement formatting
-- 19eaca7 (2026-12-06) — Update ai_jury.py
-- 83971c7 (2026-12-06) — Update ai_jury.py
-- d545146 (2026-12-06) — Update ai_healer.yml
-- 11ad5fc (2026-12-06) — Delete .github/workflows/ai_review.yml
-- 87050ce (2026-12-06) — Update ai_healer.yml
-- c83ae03 (2026-12-06) — Refactor API integration and enhance error handling
-- 147970b (2026-12-06) — Enhance workflow with dependency installation and proxy setup
-- cc1af18 (2026-12-06) — Update ai_healer.yml
-- cc6762d (2026-12-06) — Refactor API keys and enhance AI model interactions
-- ca4c74e (2026-12-06) — 🤖 Auto-heal: AI Jury successfully passed all tests and improved the code.
+- fbb8ec3 (2026-12-08) — Fix indentation for main execution block
+- dc2a15f (2026-12-08) — Fix indentation for main block in blueprint_scribe.py
+- 5fb2d12 (2026-12-08) — Add main guard to blueprint_scribe.py
+- 73aa2f5 (2026-12-08) — Update ROOT_DIR to use the current file path
+- 6b24f8d (2026-12-08) — Add CI workflow for auto-updating project blueprint
+- dc283d4 (2026-12-06) — Deep Unsloth fine-tune across all Titan engine crates
 
 ## 6. Exhaustive Module & Symbol-Level Inventory
 
@@ -246,6 +241,9 @@ graph TD
 
 ### `.github/workflows/steam_release.yml`
 - **Binary/Large Asset:** 989 bytes | **SHA-256:** 0e64e8195e63
+
+### `.github/workflows/update_blueprint.yml`
+- **Binary/Large Asset:** 1,520 bytes | **SHA-256:** e3cccfd6a2fd
 
 ### `.gitignore`
 - **Binary/Large Asset:** 36 bytes | **SHA-256:** 24039a4b0473
@@ -290,7 +288,7 @@ graph TD
 - **Function `def run_batch_factory()`**
 
 ### `blueprint_scribe.py`
-- **Size:** 8,506 bytes | **Lines:** 159 | **SHA-256:** 44048a72f4e1
+- **Size:** 8,543 bytes | **Lines:** 161 | **SHA-256:** 1a1fe5801479
 - **Imports:** ast, datetime, hashlib, json, pathlib, re, subprocess
 - **Constants:** ROOT_DIR, OUTPUT_FILE, IGNORE_DIRS, BT, NL
 - **Function `def _run_git(args)`**
