@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-08 16:34:12 UTC | **Branch:** main (fbb8ec3)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-08 16:41:38 UTC | **Branch:** main (f6a020b)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -190,7 +190,7 @@ graph TD
 │   ├── `UnslothSDFTTrainer.py` (123.0 KB)
 │   ├── `UnslothServerDistillationTrainer.py` (84.2 KB)
 │   └── `UnslothSFTTrainer.py` (195.9 KB)
-├── `.gitignore` (0.0 KB)
+├── `.gitignore` (0.1 KB)
 ├── `ai_jury.py` (5.7 KB)
 ├── `ast_memory.py` (2.0 KB)
 ├── `auto_sync.py` (3.7 KB)
@@ -208,7 +208,7 @@ graph TD
 ├── `phase2_fusion.py` (2.6 KB)
 ├── `PhysicsTest.gd` (0.7 KB)
 ├── `project.godot` (0.3 KB)
-├── `PROJECT_BLUEPRINT.md` (523.2 KB)
+├── `PROJECT_BLUEPRINT.md` (523.0 KB)
 ├── `rage_4lang_architect.py` (6.4 KB)
 ├── `run_14b_architect.py` (3.2 KB)
 ├── `run_32b_upgrade.py` (2.6 KB)
@@ -224,6 +224,8 @@ graph TD
 └── `upgrade_v1_1.py` (1.6 KB)
 
 ## 5. Recent Git Commits
+- f6a020b (2026-12-08) — Add unsloth_compiled_cache to .gitignore
+- 0f06288 (2026-12-08) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - fbb8ec3 (2026-12-08) — Fix indentation for main execution block
 - dc2a15f (2026-12-08) — Fix indentation for main block in blueprint_scribe.py
 - 5fb2d12 (2026-12-08) — Add main guard to blueprint_scribe.py
@@ -246,7 +248,7 @@ graph TD
 - **Binary/Large Asset:** 1,520 bytes | **SHA-256:** e3cccfd6a2fd
 
 ### `.gitignore`
-- **Binary/Large Asset:** 36 bytes | **SHA-256:** 24039a4b0473
+- **Binary/Large Asset:** 60 bytes | **SHA-256:** 6dbc0f6d72d3
 
 ### `.gradio/certificate.pem`
 - **Binary/Large Asset:** 1,939 bytes | **SHA-256:** 22b557a27055
