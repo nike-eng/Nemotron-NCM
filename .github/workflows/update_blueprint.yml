@@ -1,0 +1,50 @@
+name: Auto-Update Project Blueprint
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'PROJECT_BLUEPRINT.md' # Prevents infinite loops
+      - 'jury_memory.json'
+  workflow_dispatch: # Allows manual trigger
+
+jobs:
+  update-blueprint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Needed to push the updated file back to the repo
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Required to get git commit history for the blueprint
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          # Install dependencies based on what your blueprint_scribe.py needs
+          pip install tree-sitter tree-sitter-rust
+
+      - name: Run Blueprint Scribe
+        run: |
+          # This runs your script to generate the new PROJECT_BLUEPRINT.md
+          python blueprint_scribe.py
+
+      - name: Commit and Push Changes
+        run: |
+          git config --global user.name "TitanRAGE Blueprint Bot"
+          git config --global user.email "bot@titanrage.ai"
+          
+          # Check if the file actually changed
+          if git diff --quiet PROJECT_BLUEPRINT.md; then
+            echo "No changes to the blueprint. Skipping commit."
+          else
+            git add PROJECT_BLUEPRINT.md
+            git commit -m "📄 Auto-Update: Project Blueprint regenerated via CI"
+            git push
+          fi
