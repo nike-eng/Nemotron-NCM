@@ -157,5 +157,5 @@ def generate_project_blueprint():
     OUTPUT_FILE.write_text(manifest, encoding='utf-8')
     print(f'[BlueprintScribe] Generated {OUTPUT_FILE} ({len(manifest):,} chars, {tot_loc:,} LOC indexed)')
     return OUTPUT_FILE
- if __name__ == "__main__":
+if __name__ == "__main__":
     generate_project_blueprint()
