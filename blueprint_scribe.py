@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
 OUTPUT_FILE = ROOT_DIR / 'PROJECT_BLUEPRINT.md'
-IGNORE_DIRS = {'.git', '__pycache__', '.ipynb_checkpoints', 'target', 'node_modules', '.godot'}
+IGNORE_DIRS = {'.git', '__pycache__', '.ipynb_checkpoints', 'target', 'node_modules', '.godot', 'unsloth_compiled_cache'}
 BT = chr(96)
 NL = chr(10)
 
@@ -150,7 +150,7 @@ def generate_project_blueprint():
         f'- **Working Dir:** {ROOT_DIR} | **HF Cache:** /tmp/hf_cache',
         f'- **Tracked Files:** {len(files)} ({ext_str}) | **Total LOC:** {tot_loc:,} ({tot_bytes/1024:.1f} KB)',
         '', '## 3. LoRA Adapter & Verified Dataset Status', _lora_and_ds(),
-        '', '## 4. Complete File Tree', NL.join(_dir_tree(ROOT_DIR)),
+        '', '## 4. Complete File Tree', f'{fence}text', NL.join(_dir_tree(ROOT_DIR)), f'{fence}',
         '', '## 5. Recent Git Commits', commits,
         '', '## 6. Exhaustive Module & Symbol-Level Inventory', '', (NL*2).join(details),
     ])
