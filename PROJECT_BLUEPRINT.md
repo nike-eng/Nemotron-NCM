@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-09 10:53:49 UTC | **Branch:** main (20f7a45)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-09 17:22:47 UTC | **Branch:** main (7487894)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -42,7 +42,7 @@ graph TD
 
 ## 2. Live Repository Telemetry
 - **Working Dir:** /home/runner/work/Nemotron-NCM/Nemotron-NCM | **HF Cache:** /tmp/hf_cache
-- **Tracked Files:** 106 (.py: 23, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .yml: 4, .json: 4, .gd: 3, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .jsonl: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 3,861 (50968.5 KB)
+- **Tracked Files:** 106 (.py: 23, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .yml: 4, .json: 4, .gd: 3, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .jsonl: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 3,880 (50969.7 KB)
 
 ## 3. LoRA Adapter & Verified Dataset Status
 - **LoRA Adapter:** `titan_engine_lora/` | Base: `Qwen/Qwen2.5-Coder-7B-Instruct` | r=16, alpha=32
@@ -77,7 +77,7 @@ graph TD
 │   ├── **src/**
 │   │   ├── `arena_map.rs` (0.3 KB)
 │   │   ├── `lib.rs` (1.1 KB)
-│   │   └── `main.rs` (2.8 KB)
+│   │   └── `main.rs` (4.0 KB)
 │   ├── `Cargo.lock` (0.2 KB)
 │   ├── `Cargo.toml` (0.2 KB)
 │   └── `TitanPhysics.gdextension` (0.3 KB)
@@ -178,7 +178,7 @@ graph TD
 ├── `phase2_fusion.py` (2.6 KB)
 ├── `PhysicsTest.gd` (0.7 KB)
 ├── `project.godot` (0.3 KB)
-├── `PROJECT_BLUEPRINT.md` (523.3 KB)
+├── `PROJECT_BLUEPRINT.md` (35.2 KB)
 ├── `rage_4lang_architect.py` (6.4 KB)
 ├── `run_14b_architect.py` (3.2 KB)
 ├── `run_32b_upgrade.py` (2.6 KB)
@@ -195,6 +195,8 @@ graph TD
 ```
 
 ## 5. Recent Git Commits
+- 7487894 (2026-12-09) — test: Add boundary test for swept sphere collision (AI generated)
+- b6d8073 (2026-12-09) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 20f7a45 (2026-12-09) — Update ignored directories and file tree formatting
 - 9b6b43d (2026-12-08) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 81eb15d (2026-12-08) — 📄 Auto-Update: Project Blueprint regenerated via CI
@@ -205,7 +207,6 @@ graph TD
 - 5fb2d12 (2026-12-08) — Add main guard to blueprint_scribe.py
 - 73aa2f5 (2026-12-08) — Update ROOT_DIR to use the current file path
 - 6b24f8d (2026-12-08) — Add CI workflow for auto-updating project blueprint
-- dc283d4 (2026-12-06) — Deep Unsloth fine-tune across all Titan engine crates
 
 ## 6. Exhaustive Module & Symbol-Level Inventory
 
@@ -484,7 +485,7 @@ graph TD
   - `struct TitanPhysicsExtension;`
 
 ### `Titan32BPhysicsCore/src/main.rs`
-- **Size:** 2,833 bytes | **Lines:** 89 | **SHA-256:** 245ef8bf138f
+- **Size:** 4,056 bytes | **Lines:** 108 | **SHA-256:** 3d61de3cbaab
 - **Symbols & Entrypoints:**
   - `struct Sphere {`
   - `struct Pillar {`
@@ -492,6 +493,7 @@ graph TD
   - `fn rollback_state_hash(state: &[(f32, f32, f32)]) -> u64 {`
   - `fn main() {`
   - `fn test_swept_sphere_vs_pillar_collision() {`
+  - `fn test_swept_sphere_vs_pillar_collision_boundary() {`
   - `fn test_rollback_state_hash() {`
   - `fn test_steam_achievement_unlock() {`
 
