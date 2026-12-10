@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-10 14:49:11 UTC | **Branch:** main (b91a861)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-10 15:00:11 UTC | **Branch:** main (84640d6)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -42,7 +42,7 @@ graph TD
 
 ## 2. Live Repository Telemetry
 - **Working Dir:** /home/runner/work/Nemotron-NCM/Nemotron-NCM | **HF Cache:** /tmp/hf_cache
-- **Tracked Files:** 109 (.py: 24, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .json: 5, .yml: 4, .gd: 3, .jsonl: 2, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 4,042 (51010.2 KB)
+- **Tracked Files:** 109 (.py: 24, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .json: 5, .yml: 4, .gd: 3, .jsonl: 2, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 4,043 (51010.3 KB)
 
 ## 3. LoRA Adapter & Verified Dataset Status
 - **LoRA Adapter:** `titan_engine_lora/` | Base: `Qwen/Qwen2.5-Coder-7B-Instruct` | r=16, alpha=32
@@ -199,6 +199,8 @@ graph TD
 ```
 
 ## 5. Recent Git Commits
+- 84640d6 (2026-12-10) — Modify regex to support multiple code block languages
+- 672c7ce (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - b91a861 (2026-12-10) — Refactor task generation and add combos for entities
 - 3d450cd (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - dfc6dad (2026-12-10) — Use environment variable for NVIDIA API key
@@ -209,8 +211,6 @@ graph TD
 - b6d8073 (2026-12-09) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 20f7a45 (2026-12-09) — Update ignored directories and file tree formatting
 - 9b6b43d (2026-12-08) — 📄 Auto-Update: Project Blueprint regenerated via CI
-- 81eb15d (2026-12-08) — 📄 Auto-Update: Project Blueprint regenerated via CI
-- f6a020b (2026-12-08) — Add unsloth_compiled_cache to .gitignore
 
 ## 6. Exhaustive Module & Symbol-Level Inventory
 
@@ -349,7 +349,7 @@ graph TD
 - **Size:** 202,764 bytes | **Lines:** 32 | **SHA-256:** c375b9c8f718
 
 ### `distill.py`
-- **Size:** 6,010 bytes | **Lines:** 133 | **SHA-256:** ff1928ce95be
+- **Size:** 6,036 bytes | **Lines:** 134 | **SHA-256:** 7daa21ad8743
 - **Imports:** json, os, random, re, requests, shutil, subprocess, time
 - **Constants:** NVIDIA_API_KEY, DATASET_FILE
 - **Function `def ask_nemotron(prompt, language)`**
