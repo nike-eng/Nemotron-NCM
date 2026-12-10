@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-10 10:15:46 UTC | **Branch:** main (2d0c659)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-10 14:34:35 UTC | **Branch:** main (dfc6dad)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -42,7 +42,7 @@ graph TD
 
 ## 2. Live Repository Telemetry
 - **Working Dir:** /home/runner/work/Nemotron-NCM/Nemotron-NCM | **HF Cache:** /tmp/hf_cache
-- **Tracked Files:** 109 (.py: 24, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .json: 5, .yml: 4, .gd: 3, .jsonl: 2, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 4,016 (51009.1 KB)
+- **Tracked Files:** 109 (.py: 24, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .json: 5, .yml: 4, .gd: 3, .jsonl: 2, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 4,018 (51009.1 KB)
 
 ## 3. LoRA Adapter & Verified Dataset Status
 - **LoRA Adapter:** `titan_engine_lora/` | Base: `Qwen/Qwen2.5-Coder-7B-Instruct` | r=16, alpha=32
@@ -181,7 +181,7 @@ graph TD
 ├── `phase2_fusion.py` (2.6 KB)
 ├── `PhysicsTest.gd` (0.7 KB)
 ├── `project.godot` (0.3 KB)
-├── `PROJECT_BLUEPRINT.md` (35.4 KB)
+├── `PROJECT_BLUEPRINT.md` (36.2 KB)
 ├── `rage_4lang_architect.py` (6.4 KB)
 ├── `run_14b_architect.py` (3.2 KB)
 ├── `run_32b_upgrade.py` (2.6 KB)
@@ -199,6 +199,8 @@ graph TD
 ```
 
 ## 5. Recent Git Commits
+- dfc6dad (2026-12-10) — Use environment variable for NVIDIA API key
+- c83ae1a (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 2d0c659 (2026-12-10) — feat: Add AI distillation pipeline and generated dataset
 - 2359cf9 (2026-12-09) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 7487894 (2026-12-09) — test: Add boundary test for swept sphere collision (AI generated)
@@ -209,8 +211,6 @@ graph TD
 - f6a020b (2026-12-08) — Add unsloth_compiled_cache to .gitignore
 - 0f06288 (2026-12-08) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - fbb8ec3 (2026-12-08) — Fix indentation for main execution block
-- dc2a15f (2026-12-08) — Fix indentation for main block in blueprint_scribe.py
-- 5fb2d12 (2026-12-08) — Add main guard to blueprint_scribe.py
 
 ## 6. Exhaustive Module & Symbol-Level Inventory
 
@@ -349,7 +349,7 @@ graph TD
 - **Size:** 202,764 bytes | **Lines:** 32 | **SHA-256:** c375b9c8f718
 
 ### `distill.py`
-- **Size:** 4,888 bytes | **Lines:** 107 | **SHA-256:** a0377817991a
+- **Size:** 4,892 bytes | **Lines:** 109 | **SHA-256:** 3d19aa319b25
 - **Imports:** json, os, re, requests, shutil, subprocess, time
 - **Constants:** NVIDIA_API_KEY, DATASET_FILE
 - **Function `def ask_nemotron(prompt, language)`**
