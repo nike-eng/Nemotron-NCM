@@ -6,8 +6,10 @@ import re
 import time
 import shutil
 
-# ⚠️ PUT YOUR ACTUAL NVIDIA API KEY HERE ⚠️
-NVIDIA_API_KEY = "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"
+NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY")
+if not NVIDIA_API_KEY:
+    raise ValueError("Missing NVIDIA_API_KEY environment variable")
+    
 DATASET_FILE = "titanrage_distilled_dataset.jsonl"
 
 def ask_nemotron(prompt, language="Rust"):
