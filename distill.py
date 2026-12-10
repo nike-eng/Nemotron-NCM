@@ -20,7 +20,7 @@ def ask_nemotron(prompt, language="Rust"):
     data = {
         "model": "nvidia/nemotron-3-ultra-550b-a55b",
         "messages": [{"role": "user", "content": f"Write {language} code for this task. Output ONLY the code block: {prompt}"}],
-        "max_tokens": 2048,
+        "max_tokens": 6000,
         "temperature": 0.2
     }
     response = requests.post("https://integrate.api.nvidia.com/v1/chat/completions", headers=headers, json=data)
