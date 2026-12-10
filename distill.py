@@ -33,10 +33,11 @@ def ask_nemotron(prompt, language="Rust"):
 
 def extract_code(text):
     if not text: return None
-    match = re.search(r"```(?:rust|rs|gd)?\n(.*?)```", text, re.DOTALL)
+    match = re.search(r"```[a-zA-Z]*\n(.*?)```", text, re.DOTALL)
     if match:
         return match.group(1).strip()
-    # Fallback: if it just gave plain text
+    if "```" in text:
+        return None  # malformed or cut off, skip it
     return text.strip()
 
 def test_code(code, ext=".rs"):
