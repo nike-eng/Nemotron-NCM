@@ -69,7 +69,7 @@ def test_code(code, ext=".rs"):
         return True
 
 # --- THE PIPELINE ---
-tasks = [
+base_tasks = [
     {"prompt": "Write a Rust function `calculate_knockback` that applies a force vector to a Player struct.", "ext": ".rs"},
     {"prompt": "Write a Rust unit test for a collision function.", "ext": ".rs"},
     {"prompt": "Write a Rust function `apply_gravity` that updates a player's Y position based on a delta time.", "ext": ".rs"},
@@ -86,12 +86,36 @@ tasks = [
     {"prompt": "Write a Rust function to calculate the dot product of two 3D vectors using tuples.", "ext": ".rs"},
     {"prompt": "Write a GDScript function to spawn an enemy at a random spawn point from a list.", "ext": ".gd"}
 ]
+import random
+
+combos = {
+    "a Player":             ["apply damage to", "heal", "respawn", "apply knockback to", "calculate velocity for"],
+    "an Enemy":             ["apply damage to", "spawn", "destroy", "apply knockback to", "calculate velocity for"],
+    "a Projectile":         ["spawn", "destroy", "calculate velocity for", "rotate"],
+    "a Loot Box":           ["spawn", "destroy", "rotate"],
+    "a Cover Pillar":       ["spawn", "destroy", "scale", "translate"],
+    "an Arena Spawn Point": ["translate", "rotate"],
+    "a Weapon":             ["spawn", "destroy", "rotate", "scale"],
+    "a Vehicle":            ["spawn", "destroy", "calculate velocity for", "apply knockback to", "rotate"],
+}
+lang_ext = {"Rust": ".rs", "GDScript": ".gd"}
+
+generated = [
+    {"prompt": f"Write a {lang} function to {action} {entity}.", "ext": ext}
+    for entity, actions in combos.items()
+    for action in actions
+    for lang, ext in lang_ext.items()
+]
+random.shuffle(generated)
+
+tasks = base_tasks + generated
+tasks = tasks[:20]   # test with 20 first, then delete this line
 
 print("🚀 Starting Distillation Pipeline...")
 for task in tasks:
     print(f"\n=============================================")
     print(f"🧠 Asking Nemotron: {task['prompt']}")
-    ai_response = ask_nemotron(task['prompt'], "Rust" if task['ext'] == ".rs" else "GDScript")
+    ai_response = ask_nemotron(task['prompt'], {".rs": "Rust", ".gd": "GDScript", ".wgsl": "WGSL", ".py": "Python"}[task['ext']])
     
     if ai_response:
         code = extract_code(ai_response)
