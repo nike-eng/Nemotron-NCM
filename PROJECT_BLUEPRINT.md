@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-09 17:22:47 UTC | **Branch:** main (7487894)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-10 10:15:46 UTC | **Branch:** main (2d0c659)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -42,7 +42,7 @@ graph TD
 
 ## 2. Live Repository Telemetry
 - **Working Dir:** /home/runner/work/Nemotron-NCM/Nemotron-NCM | **HF Cache:** /tmp/hf_cache
-- **Tracked Files:** 106 (.py: 23, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .yml: 4, .json: 4, .gd: 3, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .jsonl: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 3,880 (50969.7 KB)
+- **Tracked Files:** 109 (.py: 24, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .json: 5, .yml: 4, .gd: 3, .jsonl: 2, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 4,016 (51009.1 KB)
 
 ## 3. LoRA Adapter & Verified Dataset Status
 - **LoRA Adapter:** `titan_engine_lora/` | Base: `Qwen/Qwen2.5-Coder-7B-Instruct` | r=16, alpha=32
@@ -58,6 +58,8 @@ graph TD
 │       └── `update_blueprint.yml` (1.5 KB)
 ├── **.gradio/**
 │   └── `certificate.pem` (1.9 KB)
+├── **.openclaude/**
+│   └── `settings.local.json` (0.3 KB)
 ├── **CyberArenaEngine/**
 │   ├── **shaders/**
 │   │   └── `main.wgsl` (0.3 KB)
@@ -170,6 +172,7 @@ graph TD
 ├── `cyberdeck_os.py` (7.8 KB)
 ├── `cyberdeck_ui.py` (4.6 KB)
 ├── `cyberdeck_verified_dataset.jsonl` (198.0 KB)
+├── `distill.py` (4.8 KB)
 ├── `export_godot4_project.py` (5.2 KB)
 ├── `export_presets.cfg` (0.7 KB)
 ├── `feedback_swarm.py` (4.2 KB)
@@ -178,7 +181,7 @@ graph TD
 ├── `phase2_fusion.py` (2.6 KB)
 ├── `PhysicsTest.gd` (0.7 KB)
 ├── `project.godot` (0.3 KB)
-├── `PROJECT_BLUEPRINT.md` (35.2 KB)
+├── `PROJECT_BLUEPRINT.md` (35.4 KB)
 ├── `rage_4lang_architect.py` (6.4 KB)
 ├── `run_14b_architect.py` (3.2 KB)
 ├── `run_32b_upgrade.py` (2.6 KB)
@@ -188,6 +191,7 @@ graph TD
 ├── `state.db` (1.9 KB)
 ├── `tiered_brain.py` (3.0 KB)
 ├── `titan_rage_studio.py` (7.1 KB)
+├── `titanrage_distilled_dataset.jsonl` (34.3 KB)
 ├── `train_lora.py` (3.0 KB)
 ├── `upgrade_pipeline_v2.py` (4.4 KB)
 ├── `upgrade_titan_rage_studio.py` (6.0 KB)
@@ -195,6 +199,8 @@ graph TD
 ```
 
 ## 5. Recent Git Commits
+- 2d0c659 (2026-12-10) — feat: Add AI distillation pipeline and generated dataset
+- 2359cf9 (2026-12-09) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 7487894 (2026-12-09) — test: Add boundary test for swept sphere collision (AI generated)
 - b6d8073 (2026-12-09) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 20f7a45 (2026-12-09) — Update ignored directories and file tree formatting
@@ -205,8 +211,6 @@ graph TD
 - fbb8ec3 (2026-12-08) — Fix indentation for main execution block
 - dc2a15f (2026-12-08) — Fix indentation for main block in blueprint_scribe.py
 - 5fb2d12 (2026-12-08) — Add main guard to blueprint_scribe.py
-- 73aa2f5 (2026-12-08) — Update ROOT_DIR to use the current file path
-- 6b24f8d (2026-12-08) — Add CI workflow for auto-updating project blueprint
 
 ## 6. Exhaustive Module & Symbol-Level Inventory
 
@@ -227,6 +231,9 @@ graph TD
 
 ### `.gradio/certificate.pem`
 - **Binary/Large Asset:** 1,939 bytes | **SHA-256:** 22b557a27055
+
+### `.openclaude/settings.local.json`
+- **Size:** 338 bytes | **Lines:** 12 | **SHA-256:** 5f933ef9b59d
 
 ### `ai_jury.py`
 - **Size:** 5,846 bytes | **Lines:** 174 | **SHA-256:** ad1e6db3ba9e
@@ -340,6 +347,14 @@ graph TD
 
 ### `cyberdeck_verified_dataset.jsonl`
 - **Size:** 202,764 bytes | **Lines:** 32 | **SHA-256:** c375b9c8f718
+
+### `distill.py`
+- **Size:** 4,888 bytes | **Lines:** 107 | **SHA-256:** a0377817991a
+- **Imports:** json, os, re, requests, shutil, subprocess, time
+- **Constants:** NVIDIA_API_KEY, DATASET_FILE
+- **Function `def ask_nemotron(prompt, language)`**
+- **Function `def extract_code(text)`**
+- **Function `def test_code(code, ext)`**: ["Tests code in an isolated sandbox so we don't break the main engine."]
 
 ### `export_godot4_project.py`
 - **Size:** 5,296 bytes | **Lines:** 107 | **SHA-256:** c32f8576644e
@@ -734,6 +749,9 @@ graph TD
 
 ### `TitanMultiplayerSync/steam_build.vdf`
 - **Binary/Large Asset:** 140 bytes | **SHA-256:** e9f64b93a6a4
+
+### `titanrage_distilled_dataset.jsonl`
+- **Size:** 35,150 bytes | **Lines:** 17 | **SHA-256:** 75121aa6f92b
 
 ### `TitanRAGE_Engine/animations/tactical_sprint.anim.json`
 - **Size:** 4,554 bytes | **Lines:** 1 | **SHA-256:** 69406732df49
