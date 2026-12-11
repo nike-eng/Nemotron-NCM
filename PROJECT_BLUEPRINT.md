@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-11 15:54:07 UTC | **Branch:** main (55e731f)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-11 15:56:36 UTC | **Branch:** main (00b7a6c)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -20,6 +20,7 @@ graph TD
     feedback_swarm --> auto_sync
     feedback_swarm --> phase2_fusion
     feedback_swarm --> self_trainer
+    ncm_proposer --> phase2_fusion
     rage_4lang_architect --> ast_memory
     rage_4lang_architect --> auto_sync
     rage_4lang_architect --> phase2_fusion
@@ -42,7 +43,7 @@ graph TD
 
 ## 2. Live Repository Telemetry
 - **Working Dir:** /home/runner/work/Nemotron-NCM/Nemotron-NCM | **HF Cache:** /tmp/hf_cache
-- **Tracked Files:** 108 (.py: 24, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .yml: 4, .json: 4, .gd: 3, .jsonl: 2, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 4,047 (51038.4 KB)
+- **Tracked Files:** 109 (.py: 25, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .yml: 4, .json: 4, .gd: 3, .jsonl: 2, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 4,160 (51044.4 KB)
 
 ## 3. LoRA Adapter & Verified Dataset Status
 - **LoRA Adapter:** `titan_engine_lora/` | Base: `Qwen/Qwen2.5-Coder-7B-Instruct` | r=16, alpha=32
@@ -176,6 +177,7 @@ graph TD
 ├── `feedback_swarm.py` (4.2 KB)
 ├── `main.tscn` (0.2 KB)
 ├── `ncm_coprocessor.py` (0.8 KB)
+├── `ncm_proposer.py` (6.0 KB)
 ├── `phase2_fusion.py` (2.6 KB)
 ├── `PhysicsTest.gd` (0.7 KB)
 ├── `project.godot` (0.3 KB)
@@ -197,6 +199,8 @@ graph TD
 ```
 
 ## 5. Recent Git Commits
+- 00b7a6c (2026-12-11) — Add NCM task proposer and verification logic
+- 09cf6f3 (2026-12-11) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 55e731f (2026-12-11) — Refactor test_compute_state_hash for better validation
 - 4e662b3 (2026-12-11) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - d5a5b41 (2026-12-11) — Clean distilled dataset
@@ -207,8 +211,6 @@ graph TD
 - 68146f6 (2026-12-10) — Update distill.py
 - 88f47f9 (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 84640d6 (2026-12-10) — Modify regex to support multiple code block languages
-- 672c7ce (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
-- b91a861 (2026-12-10) — Refactor task generation and add combos for entities
 
 ## 6. Exhaustive Module & Symbol-Level Inventory
 
@@ -375,6 +377,19 @@ graph TD
 - **Class `NCMCoprocessor`**: ['Parallel Spatial & Constraint Coprocessor powered by Stanford Next-Concept Modeling (NCM).', 'Generates verified spatial grids and cross-file interface locks in parallel.']
   - `def __init__(self, checkpoint_pkl)`
   - `def generate_spatial_grid(self, seed_idx) -> str`
+
+### `ncm_proposer.py`
+- **Size:** 6,123 bytes | **Lines:** 113 | **SHA-256:** 4e5258909b82
+- **Imports:** json, os, phase2_fusion, re, shutil, subprocess, tempfile
+- **Constants:** SYSTEM
+- **Function `def _man(a, b)`**
+- **Function `def make_tasks(bp)`**
+- **Function `def build_prompt(bp, t)`**
+- **Function `def extract_code(text)`**
+- **Function `def verify(bp, t, code, timeout)`**
+- **Function `def log_entry(bp, t, code, path)`**
+- **Function `def run(solve, seeds, out)`**: ['solve(system, user) -> raw text. Plug in your Nemotron call from distill.py.']
+- **Function `def nemotron_solve(system, user)`**
 
 ### `phase2_fusion.py`
 - **Size:** 2,707 bytes | **Lines:** 60 | **SHA-256:** c8fc43de5b5e
