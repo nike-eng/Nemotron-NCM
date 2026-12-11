@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .git/
 unsloth_compiled_cache/
+.openclaude/
+temp_sandbox/
