@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-11 07:49:44 UTC | **Branch:** main (d5a5b41)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-11 15:54:07 UTC | **Branch:** main (55e731f)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -197,6 +197,8 @@ graph TD
 ```
 
 ## 5. Recent Git Commits
+- 55e731f (2026-12-11) — Refactor test_compute_state_hash for better validation
+- 4e662b3 (2026-12-11) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - d5a5b41 (2026-12-11) — Clean distilled dataset
 - 3a5b9b5 (2026-12-11) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - da731dd (2026-12-11) — Add distilled dataset
@@ -207,8 +209,6 @@ graph TD
 - 84640d6 (2026-12-10) — Modify regex to support multiple code block languages
 - 672c7ce (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - b91a861 (2026-12-10) — Refactor task generation and add combos for entities
-- 3d450cd (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
-- dfc6dad (2026-12-10) — Use environment variable for NVIDIA API key
 
 ## 6. Exhaustive Module & Symbol-Level Inventory
 
@@ -806,7 +806,7 @@ graph TD
   - `pub fn compute_state_hash(data: &[u8]) -> String {`
 
 ### `TitanRAGE_Engine/src/main.rs`
-- **Size:** 965 bytes | **Lines:** 35 | **SHA-256:** 162404b43150
+- **Size:** 928 bytes | **Lines:** 35 | **SHA-256:** 0c39391283d0
 - **Symbols & Entrypoints:**
   - `fn main() {`
   - `fn test_sector_streaming() {`
