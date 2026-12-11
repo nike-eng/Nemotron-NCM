@@ -26,10 +26,10 @@ mod tests {
     }
 
     #[test]
-    fn test_compute_state_hash() {
-        let data = b"example_data";
-        let expected_hash = "b1e1d8c9f0a1b2c3d4e5f6a7b8c9d0e1"; // Replace with actual expected hash
-        let computed_hash = compute_state_hash(data);
-        assert_eq!(computed_hash, expected_hash);
+        fn test_compute_state_hash() {
+        let a = compute_state_hash(b"example_data");
+        assert_eq!(a.len(), 16);
+        assert_eq!(a, compute_state_hash(b"example_data"));
+        assert_ne!(a, compute_state_hash(b"other"));
     }
 }
