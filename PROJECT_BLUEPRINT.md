@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-10 15:01:12 UTC | **Branch:** main (68146f6)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-11 07:35:18 UTC | **Branch:** main (da731dd)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -42,7 +42,7 @@ graph TD
 
 ## 2. Live Repository Telemetry
 - **Working Dir:** /home/runner/work/Nemotron-NCM/Nemotron-NCM | **HF Cache:** /tmp/hf_cache
-- **Tracked Files:** 109 (.py: 24, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .json: 5, .yml: 4, .gd: 3, .jsonl: 2, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 4,043 (51010.3 KB)
+- **Tracked Files:** 108 (.py: 24, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .yml: 4, .json: 4, .gd: 3, .jsonl: 2, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 4,048 (51044.5 KB)
 
 ## 3. LoRA Adapter & Verified Dataset Status
 - **LoRA Adapter:** `titan_engine_lora/` | Base: `Qwen/Qwen2.5-Coder-7B-Instruct` | r=16, alpha=32
@@ -58,8 +58,6 @@ graph TD
 │       └── `update_blueprint.yml` (1.5 KB)
 ├── **.gradio/**
 │   └── `certificate.pem` (1.9 KB)
-├── **.openclaude/**
-│   └── `settings.local.json` (0.3 KB)
 ├── **CyberArenaEngine/**
 │   ├── **shaders/**
 │   │   └── `main.wgsl` (0.3 KB)
@@ -191,7 +189,7 @@ graph TD
 ├── `state.db` (1.9 KB)
 ├── `tiered_brain.py` (3.0 KB)
 ├── `titan_rage_studio.py` (7.1 KB)
-├── `titanrage_distilled_dataset.jsonl` (34.3 KB)
+├── `titanrage_distilled_dataset.jsonl` (68.9 KB)
 ├── `train_lora.py` (3.0 KB)
 ├── `upgrade_pipeline_v2.py` (4.4 KB)
 ├── `upgrade_titan_rage_studio.py` (6.0 KB)
@@ -199,6 +197,9 @@ graph TD
 ```
 
 ## 5. Recent Git Commits
+- da731dd (2026-12-11) — Add distilled dataset
+- c7fa7db (2026-12-11) — Stop tracking local settings
+- 1b88df1 (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 68146f6 (2026-12-10) — Update distill.py
 - 88f47f9 (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 84640d6 (2026-12-10) — Modify regex to support multiple code block languages
@@ -208,9 +209,6 @@ graph TD
 - dfc6dad (2026-12-10) — Use environment variable for NVIDIA API key
 - c83ae1a (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 2d0c659 (2026-12-10) — feat: Add AI distillation pipeline and generated dataset
-- 2359cf9 (2026-12-09) — 📄 Auto-Update: Project Blueprint regenerated via CI
-- 7487894 (2026-12-09) — test: Add boundary test for swept sphere collision (AI generated)
-- b6d8073 (2026-12-09) — 📄 Auto-Update: Project Blueprint regenerated via CI
 
 ## 6. Exhaustive Module & Symbol-Level Inventory
 
@@ -227,13 +225,10 @@ graph TD
 - **Binary/Large Asset:** 1,520 bytes | **SHA-256:** e3cccfd6a2fd
 
 ### `.gitignore`
-- **Binary/Large Asset:** 60 bytes | **SHA-256:** 6dbc0f6d72d3
+- **Binary/Large Asset:** 87 bytes | **SHA-256:** 4ba9a60c25fe
 
 ### `.gradio/certificate.pem`
 - **Binary/Large Asset:** 1,939 bytes | **SHA-256:** 22b557a27055
-
-### `.openclaude/settings.local.json`
-- **Size:** 338 bytes | **Lines:** 12 | **SHA-256:** 5f933ef9b59d
 
 ### `ai_jury.py`
 - **Size:** 5,846 bytes | **Lines:** 174 | **SHA-256:** ad1e6db3ba9e
@@ -751,7 +746,7 @@ graph TD
 - **Binary/Large Asset:** 140 bytes | **SHA-256:** e9f64b93a6a4
 
 ### `titanrage_distilled_dataset.jsonl`
-- **Size:** 35,150 bytes | **Lines:** 17 | **SHA-256:** 75121aa6f92b
+- **Size:** 70,538 bytes | **Lines:** 34 | **SHA-256:** 8ca04a646c30
 
 ### `TitanRAGE_Engine/animations/tactical_sprint.anim.json`
 - **Size:** 4,554 bytes | **Lines:** 1 | **SHA-256:** 69406732df49
