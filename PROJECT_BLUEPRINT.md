@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-11 07:35:18 UTC | **Branch:** main (da731dd)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-11 07:49:44 UTC | **Branch:** main (d5a5b41)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -42,7 +42,7 @@ graph TD
 
 ## 2. Live Repository Telemetry
 - **Working Dir:** /home/runner/work/Nemotron-NCM/Nemotron-NCM | **HF Cache:** /tmp/hf_cache
-- **Tracked Files:** 108 (.py: 24, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .yml: 4, .json: 4, .gd: 3, .jsonl: 2, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 4,048 (51044.5 KB)
+- **Tracked Files:** 108 (.py: 24, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .yml: 4, .json: 4, .gd: 3, .jsonl: 2, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 4,047 (51038.4 KB)
 
 ## 3. LoRA Adapter & Verified Dataset Status
 - **LoRA Adapter:** `titan_engine_lora/` | Base: `Qwen/Qwen2.5-Coder-7B-Instruct` | r=16, alpha=32
@@ -179,7 +179,7 @@ graph TD
 ├── `phase2_fusion.py` (2.6 KB)
 ├── `PhysicsTest.gd` (0.7 KB)
 ├── `project.godot` (0.3 KB)
-├── `PROJECT_BLUEPRINT.md` (36.2 KB)
+├── `PROJECT_BLUEPRINT.md` (35.9 KB)
 ├── `rage_4lang_architect.py` (6.4 KB)
 ├── `run_14b_architect.py` (3.2 KB)
 ├── `run_32b_upgrade.py` (2.6 KB)
@@ -189,7 +189,7 @@ graph TD
 ├── `state.db` (1.9 KB)
 ├── `tiered_brain.py` (3.0 KB)
 ├── `titan_rage_studio.py` (7.1 KB)
-├── `titanrage_distilled_dataset.jsonl` (68.9 KB)
+├── `titanrage_distilled_dataset.jsonl` (62.8 KB)
 ├── `train_lora.py` (3.0 KB)
 ├── `upgrade_pipeline_v2.py` (4.4 KB)
 ├── `upgrade_titan_rage_studio.py` (6.0 KB)
@@ -197,6 +197,8 @@ graph TD
 ```
 
 ## 5. Recent Git Commits
+- d5a5b41 (2026-12-11) — Clean distilled dataset
+- 3a5b9b5 (2026-12-11) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - da731dd (2026-12-11) — Add distilled dataset
 - c7fa7db (2026-12-11) — Stop tracking local settings
 - 1b88df1 (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
@@ -207,8 +209,6 @@ graph TD
 - b91a861 (2026-12-10) — Refactor task generation and add combos for entities
 - 3d450cd (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - dfc6dad (2026-12-10) — Use environment variable for NVIDIA API key
-- c83ae1a (2026-12-10) — 📄 Auto-Update: Project Blueprint regenerated via CI
-- 2d0c659 (2026-12-10) — feat: Add AI distillation pipeline and generated dataset
 
 ## 6. Exhaustive Module & Symbol-Level Inventory
 
@@ -746,7 +746,7 @@ graph TD
 - **Binary/Large Asset:** 140 bytes | **SHA-256:** e9f64b93a6a4
 
 ### `titanrage_distilled_dataset.jsonl`
-- **Size:** 70,538 bytes | **Lines:** 34 | **SHA-256:** 8ca04a646c30
+- **Size:** 64,303 bytes | **Lines:** 33 | **SHA-256:** 1a8098478776
 
 ### `TitanRAGE_Engine/animations/tactical_sprint.anim.json`
 - **Size:** 4,554 bytes | **Lines:** 1 | **SHA-256:** 69406732df49
