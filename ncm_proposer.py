@@ -41,7 +41,8 @@ def make_tasks(bp):
         name="spawns_in_region",
         mission="Write `pub fn spawns_in_region(x0: usize, y0: usize, x1: usize, y1: usize) -> usize` counting ARENA_SPAWNS entries (a, b) with x0 <= a <= x1 and y0 <= b <= y1.",
         test="    assert_eq!(spawns_in_region(%d, %d, %d, %d), %d);\n    assert_eq!(spawns_in_region(0, 0, 8, 8), ARENA_SPAWNS.len());\n" % (rx0, ry0, rx1, ry1, n)))
-    return tasks
+    from ncm_tasks_v2 import extra
+    return tasks + extra(bp)
 
 def build_prompt(bp, t):
     return ("MISSION: %s\n\nNCM ARENA CONSTANTS (already defined above your code; do NOT redefine them):\n```rust\n%s```\n"
@@ -97,10 +98,18 @@ def nemotron_solve(system, user):
     try:
         r = requests.post("https://integrate.api.nvidia.com/v1/chat/completions",
             headers={"Authorization": "Bearer " + key},
-            json={"model": "nvidia/nemotron-3-ultra-550b-a55b", "temperature": 0.2, "max_tokens": 3000,
+            json={"model": "nvidia/nemotron-3-ultra-550b-a55b", "temperature": 0.2, "max_tokens": 8000,
                   "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]},
-            timeout=180)
-        return r.json()["choices"][0]["message"]["content"]
+            timeout=300)
+        j = r.json()
+        if "choices" not in j:
+            print("API error:", str(j)[:200])
+            return None
+        c = j["choices"][0]
+        if not c["message"].get("content"):
+            print("empty content, finish_reason:", c.get("finish_reason"))
+            return None
+        return c["message"]["content"]
     except Exception as e:
         print("API error:", e)
         return None
