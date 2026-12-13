@@ -42,7 +42,11 @@ def make_tasks(bp):
         mission="Write `pub fn spawns_in_region(x0: usize, y0: usize, x1: usize, y1: usize) -> usize` counting ARENA_SPAWNS entries (a, b) with x0 <= a <= x1 and y0 <= b <= y1.",
         test="    assert_eq!(spawns_in_region(%d, %d, %d, %d), %d);\n    assert_eq!(spawns_in_region(0, 0, 8, 8), ARENA_SPAWNS.len());\n" % (rx0, ry0, rx1, ry1, n)))
     from ncm_tasks_v2 import extra
-    return tasks + extra(bp)
+    tasks = tasks + extra(bp)
+    if os.environ.get("NCM_V3"):
+        from ncm_tasks_v3 import extra as extra3
+        tasks = tasks + extra3(bp)
+    return tasks
 
 def build_prompt(bp, t):
     return ("MISSION: %s\n\nNCM ARENA CONSTANTS (already defined above your code; do NOT redefine them):\n```rust\n%s```\n"
@@ -102,21 +106,47 @@ def nemotron_solve(system, user):
                   "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]},
             timeout=300)
         j = r.json()
-        if "choices" not in j:
-            print("API error:", str(j)[:200])
-            return None
-        c = j["choices"][0]
-        if not c["message"].get("content"):
-            print("empty content, finish_reason:", c.get("finish_reason"))
-            return None
-        return c["message"]["content"]
+        ch = j["choices"][0]
+        if not ch["message"].get("content"):
+            print("empty content, finish_reason:", ch.get("finish_reason"))
+        return ch["message"].get("content")
     except Exception as e:
         print("API error:", e)
         return None
+
+
+def run_parallel(solve, seeds, out="ncm_verified.jsonl", workers=4):
+    """Same as run(), but calls the API in several threads and skips prompts already in `out` (safe to resume)."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    done = set()
+    if os.path.exists(out):
+        for line in open(out):
+            try: done.add(json.loads(line)["messages"][1]["content"])
+            except Exception: pass
+    ncm = LiveNCMCoprocessor(); jobs = []
+    for s in seeds:
+        bp = ncm.generate_arena_blueprint(s)
+        for t in make_tasks(bp):
+            if build_prompt(bp, t) not in done: jobs.append((s, bp, t))
+    lock = threading.Lock(); stat = [0, 0]
+    def work(job):
+        s, bp, t = job
+        code = extract_code(solve(SYSTEM, build_prompt(bp, t)))
+        good, msg = (False, "no code") if not code else verify(bp, t, code)
+        with lock:
+            stat[1] += 1
+            print(s, t["name"], "PASS" if good else "FAIL " + msg[:80], "[%d/%d]" % (stat[1], len(jobs)), flush=True)
+            if good: log_entry(bp, t, code, out); stat[0] += 1
+    with ThreadPoolExecutor(workers) as ex: list(ex.map(work, jobs))
+    print("verified %d/%d (skipped %d already done)" % (stat[0], len(jobs), len(done)))
 
 
 if __name__ == "__main__":
     import sys
     a = int(sys.argv[1]) if len(sys.argv) > 1 else 0
     b = int(sys.argv[2]) if len(sys.argv) > 2 else 20
-    run(nemotron_solve, range(a, b))
+    workers = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    out = os.environ.get("OUT", "ncm_verified.jsonl")
+    if workers > 1: run_parallel(nemotron_solve, range(a, b), out, workers)
+    else: run(nemotron_solve, range(a, b), out)
