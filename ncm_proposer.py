@@ -97,22 +97,27 @@ def run(solve, seeds, out="ncm_verified.jsonl"):
 
 
 def nemotron_solve(system, user):
-    import requests
+    import requests, time
     key = os.environ["NVIDIA_API_KEY"]
-    try:
-        r = requests.post("https://integrate.api.nvidia.com/v1/chat/completions",
-            headers={"Authorization": "Bearer " + key},
-            json={"model": "nvidia/nemotron-3-ultra-550b-a55b", "temperature": 0.2, "max_tokens": 8000,
-                  "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]},
-            timeout=300)
-        j = r.json()
-        ch = j["choices"][0]
-        if not ch["message"].get("content"):
-            print("empty content, finish_reason:", ch.get("finish_reason"))
-        return ch["message"].get("content")
-    except Exception as e:
-        print("API error:", e)
-        return None
+    for attempt in range(4):
+        try:
+            r = requests.post("https://integrate.api.nvidia.com/v1/chat/completions",
+                headers={"Authorization": "Bearer " + key},
+                json={"model": "nvidia/nemotron-3-ultra-550b-a55b", "temperature": 0.2, "max_tokens": 8000,
+                      "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]},
+                timeout=300)
+            try: j = r.json()
+            except Exception: j = {}
+            if j.get("choices"):
+                ch = j["choices"][0]
+                if not ch["message"].get("content"):
+                    print("empty content, finish_reason:", ch.get("finish_reason"), flush=True)
+                return ch["message"].get("content")
+            print("API", r.status_code, r.text[:200].replace("\n", " "), flush=True)
+            time.sleep(30 * (attempt + 1))
+        except Exception as e:
+            print("API error:", e, flush=True); time.sleep(20)
+    return None
 
 
 def run_parallel(solve, seeds, out="ncm_verified.jsonl", workers=4):
