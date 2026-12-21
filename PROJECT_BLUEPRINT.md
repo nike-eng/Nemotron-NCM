@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-13 10:45:26 UTC | **Branch:** main (8b61c49)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-21 12:44:41 UTC | **Branch:** main (c4823c1)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -44,7 +44,7 @@ graph TD
 
 ## 2. Live Repository Telemetry
 - **Working Dir:** /home/runner/work/Nemotron-NCM/Nemotron-NCM | **HF Cache:** /tmp/hf_cache
-- **Tracked Files:** 113 (.py: 27, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .yml: 4, .jsonl: 4, .json: 4, .gd: 3, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 5,115 (52244.4 KB)
+- **Tracked Files:** 115 (.py: 28, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .jsonl: 5, .yml: 4, .json: 4, .gd: 3, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 5,291 (52543.4 KB)
 
 ## 3. LoRA Adapter & Verified Dataset Status
 - **LoRA Adapter:** `titan_engine_lora/` | Base: `Qwen/Qwen2.5-Coder-7B-Instruct` | r=16, alpha=32
@@ -178,15 +178,17 @@ graph TD
 ├── `feedback_swarm.py` (4.2 KB)
 ├── `main.tscn` (0.2 KB)
 ├── `ncm_coprocessor.py` (0.8 KB)
-├── `ncm_proposer.py` (8.1 KB)
+├── `ncm_proposer.py` (8.3 KB)
 ├── `ncm_tasks_v2.py` (3.8 KB)
 ├── `ncm_tasks_v3.py` (9.4 KB)
+├── `ncm_tasks_v4.py` (2.1 KB)
 ├── `ncm_verified.jsonl` (365.8 KB)
 ├── `ncm_verified_v3.jsonl` (819.0 KB)
+├── `ncm_verified_v4.jsonl` (296.7 KB)
 ├── `phase2_fusion.py` (2.6 KB)
 ├── `PhysicsTest.gd` (0.7 KB)
 ├── `project.godot` (0.3 KB)
-├── `PROJECT_BLUEPRINT.md` (37.8 KB)
+├── `PROJECT_BLUEPRINT.md` (37.9 KB)
 ├── `rage_4lang_architect.py` (6.4 KB)
 ├── `run_14b_architect.py` (3.2 KB)
 ├── `run_32b_upgrade.py` (2.6 KB)
@@ -204,6 +206,8 @@ graph TD
 ```
 
 ## 5. Recent Git Commits
+- c4823c1 (2026-12-21) — Add assignment_variant task family and v4 data
+- 0ee32eb (2026-12-13) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 8b61c49 (2026-12-13) — Add v3 tasks and verified data
 - 8149849 (2026-12-13) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 4301967 (2026-12-13) — Add NCM-grounded task templates v3
@@ -214,8 +218,6 @@ graph TD
 - 7a560c9 (2026-12-11) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 00b7a6c (2026-12-11) — Add NCM task proposer and verification logic
 - 09cf6f3 (2026-12-11) — 📄 Auto-Update: Project Blueprint regenerated via CI
-- 55e731f (2026-12-11) — Refactor test_compute_state_hash for better validation
-- 4e662b3 (2026-12-11) — 📄 Auto-Update: Project Blueprint regenerated via CI
 
 ## 6. Exhaustive Module & Symbol-Level Inventory
 
@@ -384,7 +386,7 @@ graph TD
   - `def generate_spatial_grid(self, seed_idx) -> str`
 
 ### `ncm_proposer.py`
-- **Size:** 8,263 bytes | **Lines:** 157 | **SHA-256:** cc91e2569559
+- **Size:** 8,519 bytes | **Lines:** 164 | **SHA-256:** 8061ba50d4b9
 - **Imports:** json, os, phase2_fusion, re, shutil, subprocess, tempfile
 - **Constants:** SYSTEM
 - **Function `def _man(a, b)`**
@@ -418,11 +420,22 @@ graph TD
 - **Function `def _tup(p)`**
 - **Function `def extra(bp)`**
 
+### `ncm_tasks_v4.py`
+- **Size:** 2,177 bytes | **Lines:** 45 | **SHA-256:** 89e913c04310
+- **Constants:** METRICS, MODES
+- **Function `def _dist(metric, a, b)`**
+- **Function `def _solve(sp, ob, metric, mode)`**
+- **Function `def params(si)`**
+- **Function `def extra(bp)`**
+
 ### `ncm_verified.jsonl`
 - **Size:** 374,544 bytes | **Lines:** 238 | **SHA-256:** b6cf29c51013
 
 ### `ncm_verified_v3.jsonl`
 - **Size:** 838,669 bytes | **Lines:** 427 | **SHA-256:** 9ee449f227d6
+
+### `ncm_verified_v4.jsonl`
+- **Size:** 303,781 bytes | **Lines:** 124 | **SHA-256:** 58a6882b8c7f
 
 ### `phase2_fusion.py`
 - **Size:** 2,707 bytes | **Lines:** 60 | **SHA-256:** c8fc43de5b5e
