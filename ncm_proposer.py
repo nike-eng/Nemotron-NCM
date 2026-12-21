@@ -46,6 +46,13 @@ def make_tasks(bp):
     if os.environ.get("NCM_V3"):
         from ncm_tasks_v3 import extra as extra3
         tasks = tasks + extra3(bp)
+    if os.environ.get("NCM_V4"):
+        from ncm_tasks_v4 import extra as extra4
+        tasks = tasks + extra4(bp)
+    only = os.environ.get("ONLY")
+    if only:
+        keep = set(only.split(","))
+        tasks = [t for t in tasks if t["name"] in keep]
     return tasks
 
 def build_prompt(bp, t):
