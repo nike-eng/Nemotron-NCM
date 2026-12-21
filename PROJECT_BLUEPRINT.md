@@ -1,5 +1,5 @@
 # TITANRAGE / AI CYBERDECK OS — MASTER TECHNICAL BLUEPRINT
-> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-21 12:44:41 UTC | **Branch:** main (c4823c1)
+> **Auto-Generated Exhaustive System Manifest** | **Updated:** 2026-12-21 14:10:23 UTC | **Branch:** main (a640f3a)
 
 ## 1. Interactive AST Dependency Graph
 
@@ -44,7 +44,7 @@ graph TD
 
 ## 2. Live Repository Telemetry
 - **Working Dir:** /home/runner/work/Nemotron-NCM/Nemotron-NCM | **HF Cache:** /tmp/hf_cache
-- **Tracked Files:** 115 (.py: 28, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .vdf: 6, .jsonl: 5, .yml: 4, .json: 4, .gd: 3, .md: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1, .safetensors: 1, .jinja: 1) | **Total LOC:** 5,291 (52543.4 KB)
+- **Tracked Files:** 122 (.py: 28, .rs: 21, .lock: 10, .toml: 10, .wgsl: 8, .json: 7, .vdf: 6, .jsonl: 5, .yml: 4, .md: 3, .gd: 3, .safetensors: 2, .jinja: 2, .cpp: 2, .lua: 2, none: 1, .pem: 1, .txt: 1, .cfg: 1, .tscn: 1, .godot: 1, .db: 1, .gdextension: 1) | **Total LOC:** 5,770 (103202.5 KB)
 
 ## 3. LoRA Adapter & Verified Dataset Status
 - **LoRA Adapter:** `titan_engine_lora/` | Base: `Qwen/Qwen2.5-Coder-7B-Instruct` | r=16, alpha=32
@@ -60,6 +60,15 @@ graph TD
 │       └── `update_blueprint.yml` (1.5 KB)
 ├── **.gradio/**
 │   └── `certificate.pem` (1.9 KB)
+├── **adapters/**
+│   └── **titan_engine_lora_v4/**
+│       ├── `adapter_config.json` (1.3 KB)
+│       ├── `adapter_model.safetensors` (39453.3 KB)
+│       ├── `chat_template.jinja` (2.4 KB)
+│       ├── `lora_v4.txt` (37.7 KB)
+│       ├── `README.md` (5.1 KB)
+│       ├── `tokenizer.json` (11154.4 KB)
+│       └── `tokenizer_config.json` (4.8 KB)
 ├── **CyberArenaEngine/**
 │   ├── **shaders/**
 │   │   └── `main.wgsl` (0.3 KB)
@@ -188,7 +197,7 @@ graph TD
 ├── `phase2_fusion.py` (2.6 KB)
 ├── `PhysicsTest.gd` (0.7 KB)
 ├── `project.godot` (0.3 KB)
-├── `PROJECT_BLUEPRINT.md` (37.9 KB)
+├── `PROJECT_BLUEPRINT.md` (38.3 KB)
 ├── `rage_4lang_architect.py` (6.4 KB)
 ├── `run_14b_architect.py` (3.2 KB)
 ├── `run_32b_upgrade.py` (2.6 KB)
@@ -206,6 +215,8 @@ graph TD
 ```
 
 ## 5. Recent Git Commits
+- a640f3a (2026-12-21) — Add v4 LoRA adapter (132/132 eval)
+- b322bb7 (2026-12-21) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - c4823c1 (2026-12-21) — Add assignment_variant task family and v4 data
 - 0ee32eb (2026-12-13) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - 8b61c49 (2026-12-13) — Add v3 tasks and verified data
@@ -216,8 +227,6 @@ graph TD
 - 9a05b14 (2026-12-12) — 📄 Auto-Update: Project Blueprint regenerated via CI
 - e96f0cd (2026-12-12) — Add NCM verified dataset and proposer
 - 7a560c9 (2026-12-11) — 📄 Auto-Update: Project Blueprint regenerated via CI
-- 00b7a6c (2026-12-11) — Add NCM task proposer and verification logic
-- 09cf6f3 (2026-12-11) — 📄 Auto-Update: Project Blueprint regenerated via CI
 
 ## 6. Exhaustive Module & Symbol-Level Inventory
 
@@ -238,6 +247,27 @@ graph TD
 
 ### `.gradio/certificate.pem`
 - **Binary/Large Asset:** 1,939 bytes | **SHA-256:** 22b557a27055
+
+### `adapters/titan_engine_lora_v4/adapter_config.json`
+- **Size:** 1,282 bytes | **Lines:** 52 | **SHA-256:** c192640aba99
+
+### `adapters/titan_engine_lora_v4/adapter_model.safetensors`
+- **Binary/Large Asset:** 40,400,200 bytes | **SHA-256:** 863a46037560
+
+### `adapters/titan_engine_lora_v4/chat_template.jinja`
+- **Binary/Large Asset:** 2,507 bytes | **SHA-256:** cd8e9439f057
+
+### `adapters/titan_engine_lora_v4/lora_v4.txt`
+- **Binary/Large Asset:** 38,620 bytes | **SHA-256:** bdb23d62c704
+
+### `adapters/titan_engine_lora_v4/README.md`
+- **Size:** 5,260 bytes | **Lines:** 210 | **SHA-256:** f1c27e104dbd
+
+### `adapters/titan_engine_lora_v4/tokenizer.json`
+- **Binary/Large Asset:** 11,422,082 bytes | **SHA-256:** ea43b2885426
+
+### `adapters/titan_engine_lora_v4/tokenizer_config.json`
+- **Size:** 4,907 bytes | **Lines:** 217 | **SHA-256:** fdb4e341adfd
 
 ### `ai_jury.py`
 - **Size:** 5,846 bytes | **Lines:** 174 | **SHA-256:** ad1e6db3ba9e
