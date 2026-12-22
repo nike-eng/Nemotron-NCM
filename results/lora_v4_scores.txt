@@ -1,0 +1,23 @@
+nearest_objective      6/6
+min_spawn_gap          6/6
+cover_in_region        6/6
+spawns_in_region       6/6
+shortest_path          6/6
+reachable_cells        6/6
+arena_fingerprint      6/6
+min_assignment_cost    6/6
+ring_count             6/6
+clear_line             6/6
+wall_neighbors         6/6
+largest_region         6/6
+region_count           6/6
+spawn_centroid         6/6
+objective_bbox_area    6/6
+max_spawn_chebyshev    6/6
+grid_checksum          6/6
+dead_ends              6/6
+distance_sum           6/6
+rotate_cw              6/6
+knockback              6/6
+assignment_variant     6/6
+TOTAL 132/132 = 100.0%
