@@ -3,8 +3,10 @@
 #                                         bash run_v5.sh 0 60     (full run, resumable)
 cd "$(dirname "$0")" || exit 1
 for try in 1 2 3; do
-  read -r -s -p "Paste your NVIDIA key, then press Enter (it stays hidden): " pasted
-  echo
+  echo "Paste your NVIDIA key and press Enter. You WILL see it; the screen is wiped right after."
+  echo "Do not screenshot while the key is on screen."
+  read -r -p "key> " pasted
+  printf '\033[H\033[2J\033[3J'   # wipe screen and scrollback
   # pick the key out of whatever was pasted (quotes, "Bearer ...", "export X=..." and so on)
   if [[ "$pasted" =~ (nvapi-[A-Za-z0-9_-]{8,}) ]]; then
     NVIDIA_API_KEY="${BASH_REMATCH[1]}"
