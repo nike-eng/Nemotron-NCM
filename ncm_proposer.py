@@ -49,6 +49,9 @@ def make_tasks(bp):
     if os.environ.get("NCM_V4"):
         from ncm_tasks_v4 import extra as extra4
         tasks = tasks + extra4(bp)
+    if os.environ.get("NCM_V5"):
+        from ncm_tasks_v5 import extra as extra5
+        tasks = tasks + extra5(bp)
     only = os.environ.get("ONLY")
     if only:
         keep = set(only.split(","))
@@ -160,5 +163,4 @@ if __name__ == "__main__":
     b = int(sys.argv[2]) if len(sys.argv) > 2 else 20
     workers = int(sys.argv[3]) if len(sys.argv) > 3 else 1
     out = os.environ.get("OUT", "ncm_verified.jsonl")
-    if workers > 1: run_parallel(nemotron_solve, range(a, b), out, workers)
-    else: run(nemotron_solve, range(a, b), out)
+    run_parallel(nemotron_solve, range(a, b), out, max(1, workers))  # also resumes with 1 worker

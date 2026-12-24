@@ -43,7 +43,7 @@ Revoke exposed NVIDIA, OpenRouter and old GitHub tokens; delete the Dec 21 push 
 Cancel Kaggle version 6 if still queued.
 
 ## Next steps
-1. Turn the TitanRagdoll functions into verified tasks for the pipeline (Rust unit tests as judge; expected values from an independent Python reference).
+1. Ragdoll tasks are written (`ncm_tasks_v5.py`, env NCM_V5=1, self-test `selftest5.py`: all reference solutions pass). Still to do: generate the data with Nemotron, retrain, evaluate. `ragdoll_is_balanced` has only 2 distinct task texts and `ragdoll_center_of_mass` 24 (per 60 seeds); the other three are unique per seed.
 2. Add stepping to the chain so a bigger push makes the body take a step.
 3. First playable slice in Godot (needs the PC): load the GDExtension, one arena, one enemy, one mission.
 4. Remove `unsloth_compiled_cache` from the repo history if it is tracked (it is already in .gitignore).
