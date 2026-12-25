@@ -113,7 +113,7 @@ def nemotron_solve(system, user):
         try:
             r = requests.post("https://integrate.api.nvidia.com/v1/chat/completions",
                 headers={"Authorization": "Bearer " + key},
-                json={"model": "nvidia/nemotron-3-ultra-550b-a55b", "temperature": 0.2, "max_tokens": 8000,
+                json={"model": os.environ.get("NCM_MODEL", "nvidia/nemotron-3-ultra-550b-a55b"), "temperature": 0.2, "max_tokens": 8000,
                       "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]},
                 timeout=300)
             try: j = r.json()
@@ -124,6 +124,9 @@ def nemotron_solve(system, user):
                     print("empty content, finish_reason:", ch.get("finish_reason"), flush=True)
                 return ch["message"].get("content")
             print("API", r.status_code, r.text[:200].replace("\n", " "), flush=True)
+            if r.status_code in (401, 403, 404):  # retrying will not help
+                print("Stopping: this key/model combination is rejected.", flush=True)
+                os._exit(2)
             time.sleep(30 * (attempt + 1))
         except Exception as e:
             print("API error:", e, flush=True); time.sleep(20)
